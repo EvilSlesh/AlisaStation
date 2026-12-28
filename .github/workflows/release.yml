@@ -48,13 +48,16 @@ jobs:
           - runner: ubuntu-24.04-arm
             asset: linux-arm64
             bin: jarvis-setup
-          - runner: macos-15-intel
+          - runner: ubuntu-latest
             asset: darwin-amd64
             bin: jarvis-setup
-          - runner: macos-15-intel
+            target: x86_64-apple-darwin
+            zig: x86_64-macos
+          - runner: ubuntu-latest
             asset: darwin-arm64
             bin: jarvis-setup
             target: aarch64-apple-darwin
+            zig: aarch64-macos
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
@@ -65,7 +68,11 @@ jobs:
       - run: npm ci
       - run: npm run build:installer
       - run: rustup update stable
-      - if: matrix.runner == 'ubuntu-latest'
+      - uses: mlugg/setup-zig@v2
+        if: matrix.zig
+        with:
+          version: 0.15.2
+      - if: matrix.runner == 'ubuntu-latest' && !matrix.target
         run: cargo test --locked -p jarvis-setup
         working-directory: jarvis
       - shell: bash
@@ -78,6 +85,14 @@ jobs:
             rustup target add "${{ matrix.target }}"
             TGT="--target ${{ matrix.target }}"
             REL="target/${{ matrix.target }}/release"
+          fi
+          if [ -n "${{ matrix.zig }}" ]; then
+            U=$(echo "${{ matrix.target }}" | tr '[:lower:]' '[:upper:]' | tr '-' '_')
+            L=$(echo "${{ matrix.target }}" | tr '[:upper:]' '[:lower:]' | tr '-' '_')
+            export CARGO_TARGET_${U}_LINKER="zig cc -target ${{ matrix.zig }}"
+            export CC_${L}="zig cc -target ${{ matrix.zig }}"
+            export CXX_${L}="zig c++ -target ${{ matrix.zig }}"
+            export AR_${L}="zig ar"
           fi
           cargo build --locked --release -p jarvis-setup $TGT
           mkdir -p ../build/setup
