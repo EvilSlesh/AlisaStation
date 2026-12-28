@@ -48,13 +48,6 @@ jobs:
           - runner: ubuntu-24.04-arm
             asset: linux-arm64
             bin: jarvis-setup
-          - runner: macos-15-intel
-            asset: darwin-amd64
-            bin: jarvis-setup
-          - runner: macos-15-intel
-            asset: darwin-arm64
-            bin: jarvis-setup
-            target: aarch64-apple-darwin
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
@@ -92,6 +85,51 @@ jobs:
           name: setup-${{ matrix.asset }}
           path: build/setup/
           if-no-files-found: error
+  setup-darwin:
+    continue-on-error: true
+    strategy:
+      matrix:
+        include:
+          - runner: macos-15-intel
+            asset: darwin-amd64
+            bin: jarvis-setup
+          - runner: macos-15-intel
+            asset: darwin-arm64
+            bin: jarvis-setup
+            target: aarch64-apple-darwin
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:installer
+      - run: rustup update stable
+      - shell: bash
+        run: |
+          export JARVIS_VERSION="${GITHUB_REF_NAME#v}" JARVIS_REPO="$GITHUB_REPOSITORY"
+          cd jarvis
+          TGT=""
+          REL="target/release"
+          if [ -n "${{ matrix.target }}" ]; then
+            rustup target add "${{ matrix.target }}"
+            TGT="--target ${{ matrix.target }}"
+            REL="target/${{ matrix.target }}/release"
+          fi
+          set +e
+          cargo build --locked --release -p jarvis-setup $TGT
+          RC=$?
+          set -e
+          [ $RC -eq 0 ] || exit $RC
+          mkdir -p ../build/setup
+          cp "$REL/${{ matrix.bin }}" "../build/setup/JarvisSetup-${{ matrix.asset }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: setup-${{ matrix.asset }}
+          path: build/setup/
+          if-no-files-found: error
   publish:
     needs: [station, setup]
     runs-on: ubuntu-latest
@@ -114,3 +152,20 @@ jobs:
           fi
           sh scripts/counter-assets.sh "${GITHUB_REF_NAME#v}"
           gh workflow run stats.yml --ref main || true
+  publish-darwin:
+    needs: [publish, setup-darwin]
+    if: needs.setup-darwin.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: setup-darwin-*
+          path: build/setup
+          merge-multiple: true
+      - name: Upload darwin assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" build/setup/* --clobber
