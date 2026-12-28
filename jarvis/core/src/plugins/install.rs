@@ -552,7 +552,7 @@ impl Host {
 
     /// Скачать релиз репозитория GitHub и поставить. tag "" — последний релиз.
     /// Ищется jarvis-plugin-<arch>.zip, иначе jarvis-plugin.zip. Официальные плагины живут каждый
-    /// в своём репозитории (`EvilSlesh/AlisaStation-plugin-<id>`), версия — из каталога ядра.
+    /// в своём репозитории (`EvilSlesh/yajarvis-plugin-<id>`), версия — из каталога ядра.
     pub async fn install_repo(self: &Arc<Self>, request: &InstallRequest, can_apply: impl Fn() -> bool + Send) -> Result<Installation, String> {
         let repo = if request.repo.is_empty() { crate::DEFAULT_REPO } else { &request.repo };
         let id = request.id.as_str();

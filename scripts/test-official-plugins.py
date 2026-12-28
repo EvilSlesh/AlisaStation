@@ -1,6 +1,6 @@
 """Exercise official plugin installation via the same API as the first-run wizard.
 
-Official plugins live in their own repositories (EvilSlesh/AlisaStation-plugin-<id>). Here a local server
+Official plugins live in their own repositories (EvilSlesh/yajarvis-plugin-<id>). Here a local server
 plays their releases: <assets>/index.json and <assets>/<id>/{SHA256SUMS, jarvis-plugin-<arch>.zip},
 and a protocol smoke worker stands in for every plugin binary.
 """

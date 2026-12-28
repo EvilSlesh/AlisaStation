@@ -107,6 +107,6 @@ for file in install.sh install.ps1; do
     sed "s#__REPO__#$REPO#g" "installer/$file" | tr -d '\r' > "$out/$file"
 done
 tar -czf "$out/THIRD_PARTY_NOTICES.tar.gz" LICENSE LICENSES THIRD_PARTY.md CREDITS.md
-# Официальные плагины выпускаются в своих репозиториях (EvilSlesh/AlisaStation-plugin-<id>).
+# Официальные плагины выпускаются в своих репозиториях (EvilSlesh/yajarvis-plugin-<id>).
 # core_assets contains only names formed from the two known architectures.
 (cd "$out" && sha256sum station-*.zip $core_assets vqe_tap-*.so jarvis-vqe-* jarvis-bio-* jarvisd.sh install.* rust-builds.json THIRD_PARTY_NOTICES.tar.gz > SHA256SUMS)

@@ -192,7 +192,7 @@ sys.exit(subprocess.call(command + args))
         Write-LfFile (Join-Path $out $name) ($content.Replace('__REPO__', $repo))
     }
     Invoke-BuildTool tar.exe -czf (Join-Path $out 'THIRD_PARTY_NOTICES.tar.gz') LICENSE LICENSES THIRD_PARTY.md CREDITS.md
-    # Официальные плагины выпускаются в своих репозиториях (EvilSlesh/AlisaStation-plugin-<id>).
+    # Официальные плагины выпускаются в своих репозиториях (EvilSlesh/yajarvis-plugin-<id>).
     $assets = @(
         Get-ChildItem -LiteralPath $out -Filter 'station-*.zip' -File | Sort-Object Name | Select-Object -ExpandProperty Name
         $coreAssets
