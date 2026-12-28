@@ -51,9 +51,10 @@ jobs:
           - runner: macos-15-intel
             asset: darwin-amd64
             bin: jarvis-setup
-          - runner: macos-15
+          - runner: macos-15-intel
             asset: darwin-arm64
             bin: jarvis-setup
+            target: aarch64-apple-darwin
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
@@ -71,9 +72,16 @@ jobs:
         run: |
           export JARVIS_VERSION="${GITHUB_REF_NAME#v}" JARVIS_REPO="$GITHUB_REPOSITORY"
           cd jarvis
-          cargo build --locked --release -p jarvis-setup
+          TGT=""
+          REL="release"
+          if [ -n "${{ matrix.target }}" ]; then
+            rustup target add "${{ matrix.target }}"
+            TGT="--target ${{ matrix.target }}"
+            REL="${{ matrix.target }}/release"
+          fi
+          cargo build --locked --release -p jarvis-setup $TGT
           mkdir -p ../build/setup
-          cp "target/release/${{ matrix.bin }}" "../build/setup/JarvisSetup-${{ matrix.asset }}"
+          cp "$REL/${{ matrix.bin }}" "../build/setup/JarvisSetup-${{ matrix.asset }}"
       - uses: actions/upload-artifact@v4
         with:
           name: setup-${{ matrix.asset }}
