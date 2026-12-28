@@ -307,7 +307,7 @@ pub async fn run(skip_panel_check: bool) -> Result<(), Box<dyn std::error::Error
         .layer(middleware::from_fn_with_state(app.clone(), loopback))
         .with_state(app);
     let url = format!("http://{address}/");
-    println!("Установщик Джарвиса {VERSION}: {url}");
+    println!("Установщик AlisaStation {VERSION}: {url}");
     if std::env::var_os("JARVIS_SETUP_NOBROWSER").is_none() {
         let (cmd, args) = if cfg!(windows) {
             (
@@ -699,7 +699,7 @@ async fn uninstall(State(app): State<App>, Json(input): Json<Address>) -> Respon
     app.start(async move {
         let speaker = work.inspect(input.adb_address).await?;
         if !speaker.root || speaker.installed.is_empty() {
-            return Err("Джарвис на колонке не найден".into());
+            return Err("AlisaStation на колонке не найден".into());
         }
         let before = work.shell(input.adb_address, UNINSTALL_PROBE).await?;
         work.shell(input.adb_address, UNINSTALL_RUN).await?;
@@ -711,13 +711,13 @@ async fn uninstall(State(app): State<App>, Json(input): Json<Address>) -> Respon
             match uninstall_step(&before, probe.as_deref().ok()) {
                 Uninstall::Wait => {}
                 Uninstall::Done => return Ok(String::new()),
-                Uninstall::Failed => return Err("Колонка перезагрузилась, но Джарвис остался. Попробуйте ещё раз".into()),
+                Uninstall::Failed => return Err("Колонка перезагрузилась, но AlisaStation остался. Попробуйте ещё раз".into()),
             }
         }
         // Сетевой ADB после удаления может не подняться: файлы стираются до перезагрузки, поэтому
         // пропавшая связь — ожидаемый конец, а ответ «всё на месте» — нет.
         match work.adb(&["-s", &input.adb_address.to_string(), "shell", UNINSTALL_PROBE], 8).await {
-            Ok(_) => Err("Удаление не завершилось: Джарвис всё ещё на колонке. Перезагрузите её и попробуйте ещё раз".into()),
+            Ok(_) => Err("Удаление не завершилось: AlisaStation всё ещё на колонке. Перезагрузите её и попробуйте ещё раз".into()),
             Err(_) => {
                 work.log("Колонка ушла в перезагрузку и пока не отвечает по ADB. Проверить удаление не удалось.");
                 Ok(String::new())
@@ -1459,7 +1459,7 @@ async fn restore_on(
         return Err("На выбранной колонке нужны разрешённый ADB и root".into());
     }
     if speaker.installed.is_empty() {
-        return Err("Сначала установите Джарвиса на колонку".into());
+        return Err("Сначала установите AlisaStation на колонку".into());
     }
     let temp = Scratch::new()?;
     let stage = format!("{STAGE}-{}", token()?);
@@ -1712,7 +1712,7 @@ async fn stage_install(
             if !boot_id.is_empty() {
                 app.job.lock().unwrap().boot_id = boot_id;
             }
-            app.log("Готово. Панель Джарвиса отвечает");
+            app.log("Готово. Панель AlisaStation отвечает");
             return Ok(url);
         }
         tokio::time::sleep(Duration::from_secs(1)).await;

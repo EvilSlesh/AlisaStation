@@ -85,7 +85,7 @@
         {#if speaker.problems?.length}
           <span class={[styles.badge, styles.unsupported]}>не подходит</span>
         {:else if speaker.installed}
-          <span class={[styles.badge, styles.installed]}>Джарвис {speaker.installed}</span>
+          <span class={[styles.badge, styles.installed]}>AlisaStation {speaker.installed}</span>
         {:else}
           <span class={[styles.badge, styles.ready]}>можно ставить</span>
         {/if}

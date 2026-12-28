@@ -42,7 +42,7 @@
       ["Root", speaker.root ? "есть" : "нет"],
       ["Память", speaker.ram_mb ? `${speaker.ram_mb} МБ` : "?"],
       ["Свободно места", speaker.free_mb ? `${speaker.free_mb} МБ` : "?"],
-      ["Джарвис", speaker.installed || "не установлен"],
+      ["AlisaStation", speaker.installed || "не установлен"],
     ];
   }
 
@@ -52,7 +52,7 @@
   }
 
   async function uninstall() {
-    if (uninstalling || restoring || !confirm("Удалить Джарвиса с колонки? Она перезагрузится, Алиса останется как была.")) return;
+    if (uninstalling || restoring || !confirm("Удалить AlisaStation с колонки? Она перезагрузится, Алиса останется как была.")) return;
 
     uninstalling = true;
     try {
@@ -110,7 +110,7 @@
     {@const available = speaker.staging_mb ?? speaker.free_mb}
     {@const needed = speaker.need_mb}
     <span class="eyebrow">
-      {adbAddress} · {speaker.installed ? `Джарвис ${speaker.installed} — обновим, настройки сохранятся` : "проверка устройства"}
+      {adbAddress} · {speaker.installed ? `AlisaStation ${speaker.installed} — обновим, настройки сохранятся` : "проверка устройства"}
     </span>
     <h1 class={styles.heading}>{speaker.model || "Колонка"}</h1>
     <div class={styles.tiles}>
@@ -129,7 +129,7 @@
         "МБ",
       )}
       {@render tile(
-        "Джарвис",
+        "AlisaStation",
         speaker.installed || "—",
         speaker.installed ? "будет обновлён" : "ещё не установлен",
       )}
@@ -168,7 +168,7 @@
           {restoring ? "Проверяю бэкап…" : "Восстановить из бэкапа…"}
           <input type="file" accept=".zip,application/zip" disabled={uninstalling || restoring} onchange={pickBackup}>
         </label>
-        <button class="btn danger" type="button" onclick={uninstall} disabled={uninstalling || restoring}>{uninstalling ? "Удаляю, это до минуты…" : "Удалить Джарвиса"}</button>
+        <button class="btn danger" type="button" onclick={uninstall} disabled={uninstalling || restoring}>{uninstalling ? "Удаляю, это до минуты…" : "Удалить AlisaStation"}</button>
       </div>
       {#if restoreError}
         <p class={styles.restoreError} role="alert">{restoreError}</p>

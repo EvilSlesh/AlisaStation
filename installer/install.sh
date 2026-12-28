@@ -1,5 +1,5 @@
 #!/bin/sh
-# Установка Джарвиса на Яндекс Станцию — Linux и macOS:
+# Установка AlisaStation на Яндекс Станцию — Linux и macOS:
 #   curl -fsSL https://github.com/__REPO__/releases/latest/download/install.sh | sh
 # Скачивает установщик под вашу систему и запускает его: откроется страница в браузере,
 # она покажет подключённые по ADB колонки и позволит ввести IP вручную.
@@ -19,7 +19,7 @@ name="AlisaStationSetup-$os-$arch"
 base="https://github.com/$REPO/releases/latest/download"
 dir="$(mktemp -d)"
 trap 'rm -rf "$dir"' EXIT INT TERM
-echo "Скачиваю установщик Джарвиса ($os/$arch)…"
+echo "Скачиваю установщик AlisaStation ($os/$arch)…"
 if command -v curl >/dev/null 2>&1; then
     curl -fL --progress-bar -o "$dir/$name" "$base/$name"
     curl -fsSL -o "$dir/SHA256SUMS" "$base/SHA256SUMS"

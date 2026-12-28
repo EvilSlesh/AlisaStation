@@ -59,7 +59,7 @@
   <header class={styles.topbar}>
     <div class={styles.brand}>
       <span class={styles.logo}></span>
-      <span>YaJarvis<small>Установка Джарвиса</small></span>
+      <span>AlisaStation<small>Установка AlisaStation</small></span>
     </div>
     <div class={styles.topMeta}>
       <span class={styles.version}>{version}</span>

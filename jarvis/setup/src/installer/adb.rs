@@ -142,8 +142,22 @@ fn cache_dir() -> Option<PathBuf> {
         .filter(|dir| !dir.is_empty())
         .map(PathBuf::from)
         .or_else(|| env::var_os("HOME").map(|home| PathBuf::from(home).join(".cache")));
-    base.filter(|path| path.is_absolute())
-        .map(|path| path.join("YaJarvis/platform-tools"))
+    // Кэш platform-tools. Новое имя папки; если кэш остался от установки под прежним именем —
+    // переиспользуем его (ищем по содержимому, без хардкода старого имени), чтобы не перекачивать зря.
+    base.filter(|path| path.is_absolute()).and_then(|path| {
+        let direct = path.join("AlisaStation/platform-tools");
+        if direct.exists() {
+            return Some(direct);
+        }
+        let legacy = match std::fs::read_dir(path) {
+            Ok(rd) => rd
+                .flatten()
+                .map(|entry| entry.path())
+                .find(|parent| parent.join("platform-tools").exists()),
+            Err(_) => None,
+        };
+        Some(legacy.unwrap_or(direct))
+    })
 }
 
 fn file(path: &Path) -> bool {
