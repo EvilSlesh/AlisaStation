@@ -304,6 +304,58 @@ pub async fn state(State(app): State<App>) -> Json<Value> {
     ] {
         part_defaults.insert(k.to_string(), json!(v.trim()));
     }
+    // Значения, зависящие от настроек колонки: идентичность со словом активации,
+    // язык и город из настроек, базовые правила движков и шаблон ChatGPT-блока.
+    part_defaults.insert("identity".into(), json!(crate::rules::identity(&wake_word).trim()));
+    if !s.language.trim().is_empty() {
+        let n = crate::engine::lang_name(s.language.trim());
+        part_defaults.insert(
+            "language".into(),
+            json!(format!(
+                "\n\nХозяин всегда говорит на {n} языке. Понимай его речь как {n}, даже если она звучит неразборчиво или похоже на другой язык, и отвечай только на {n}."
+            )
+            .trim()),
+        );
+    }
+    if !s.city.trim().is_empty() {
+        part_defaults.insert(
+            "city".into(),
+            json!(format!(
+                "\n\nХозяин живёт в городе {} — погода, время и новости по умолчанию для него.",
+                s.city.trim()
+            )
+            .trim()),
+        );
+    }
+    part_defaults.insert(
+        "gemini".into(),
+        json!("Если человек только позвал тебя или пока думает и тянет «эээ», «ааа», дождись продолжения. Отвечай, когда он закончил мысль."),
+    );
+    let sched_hint = if s.native_timers || s.standalone_no_alice {
+        "таймеры, будильники, напоминания и Bluetooth выполняет сам Джарвис локально через schedule и bluetooth"
+    } else {
+        "таймеры и будильники ставит Алиса на этой же колонке, так что не говори, что не умеешь"
+    };
+    let persona = s
+        .profiles
+        .iter()
+        .find(|p| p.id == s.active)
+        .map(|p| s.prompt_text(&p.prompt))
+        .unwrap_or_default();
+    let persona = persona.trim();
+    let persona = if persona.chars().count() > 2500 {
+        format!("{}…", persona.chars().take(2500).collect::<String>())
+    } else {
+        persona.to_string()
+    };
+    part_defaults.insert(
+        "chatgpt".into(),
+        json!(format!(
+            "Главное, не забывай: ты — голосовой ассистент «{wake_word}» внутри умной колонки Яндекс Станция у хозяина дома, \
+а не ChatGPT в приложении. Говоришь вслух, коротко, своим характером. Что делать на колонке (музыка, YouTube, свет, \
+поиск, погода, таймеры, будильники, напоминания) — передаёшь бэкенду, он делает: {sched_hint}. Твой характер:\n{persona}"
+        )),
+    );
     let mut out = json!({
         "version": version(),
         "home_plugin": match app.plugins.provider("homeassistant") {

@@ -128,7 +128,7 @@ fn official_items(index: &Value) -> Result<Vec<Value>, String> {
         item["homepage"] = format!("{}/{source}", github_web()).into();
         item["source"] = source.into();
         if item["author"].is_null() {
-            item["author"] = "YaJarvis".into();
+            item["author"] = "AlisaStation".into();
         }
         if !item["category"].as_str().is_some_and(valid_category) {
             item["category"] = "other".into();
@@ -497,7 +497,7 @@ mod tests {
         assert_eq!(items[0]["source"], "EvilSlesh/yajarvis-plugin-weather");
         assert_eq!(items[0]["repo"], crate::DEFAULT_REPO);
         assert!(valid_repo(items[0]["source"].as_str().unwrap()));
-        assert_eq!(items[0]["author"], "YaJarvis");
+        assert_eq!(items[0]["author"], "AlisaStation");
     }
 
     #[test]

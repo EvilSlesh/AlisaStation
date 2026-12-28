@@ -12,8 +12,8 @@
   import HomePlayer from "./HomePlayer/HomePlayer.svelte";
   import HomeSchedule from "./HomeSchedule.svelte";
 
-  const star = "yajarvis.star.dismissed";
-  const telegram = "yajarvis.telegram.dismissed";
+  const star = "AlisaStation.star.dismissed";
+  const telegram = "AlisaStation.telegram.dismissed";
   let invitation = $state("");
   function readInvitation() {
     try {
@@ -35,7 +35,7 @@
     return () => clearInterval(id);
   });
   // Вышли новые версии ядра или плагинов — карточкой на главной (закрыли — до следующих версий).
-  const seenUpdates = "yajarvis.updates.dismissed";
+  const seenUpdates = "AlisaStation.updates.dismissed";
   let updates = $state.raw(null);
   let updateKey = $derived(updates ? [updates.core, ...updates.official, ...updates.community].map(u => u?.key || u).filter(Boolean).join(",") : "");
   let dismissedUpdates = $state("");
@@ -121,7 +121,7 @@
 {:else if invitation}
   {@const github = invitation === "github"}
   <aside class="notice" id={invitation+"-support"}>
-    <b>{github ? "Нравится YaJarvis?" : "Telegram-канал YaJarvis"}</b>
+    <b>{github ? "Нравится AlisaStation?" : "Telegram-канал AlisaStation"}</b>
     <a href={github ? "https://github.com/EvilSlesh/AlisaStation" : TELEGRAM_URL} rel="noopener noreferrer" target="_blank">
       {github ? "Поставить звезду на GitHub" : "Подписаться на новости"} {@html icon("ext")}
     </a>
@@ -129,7 +129,7 @@
   </aside>
 {:else}
 <footer class="project-links">
-  <a href="https://github.com/EvilSlesh/AlisaStation" target="_blank" rel="noopener noreferrer">YaJarvis на GitHub {@html icon("ext")}</a>
+  <a href="https://github.com/EvilSlesh/AlisaStation" target="_blank" rel="noopener noreferrer">AlisaStation на GitHub {@html icon("ext")}</a>
   <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">Telegram {@html icon("ext")}</a>
 </footer>
 

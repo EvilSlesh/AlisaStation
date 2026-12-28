@@ -1126,7 +1126,7 @@ struct SayRxOpts {
     max_record_secs: usize,
 }
 
-fn lang_name(l: &str) -> &'static str {
+pub(crate) fn lang_name(l: &str) -> &'static str {
     match l {
         "ru" => "русском",
         "en" => "английском",

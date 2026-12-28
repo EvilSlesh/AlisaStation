@@ -47,7 +47,7 @@
     const total = formatSpace(account.total_mb);
     if (free && total) parts.push(`свободно ${free} из ${total}`);
     else if (free) parts.push(`свободно ${free}`);
-    parts.push("папка Приложения / YaJarvis");
+    parts.push("папка Приложения / AlisaStation");
     return parts.join(" · ");
   });
 
@@ -146,7 +146,7 @@
 <section class="sec">
   <div class="sec-h">
     <h2>Яндекс Диск и запись фона</h2>
-    <p>Колонка выгружает короткие записи и длительный фон в отдельную папку «Приложения / YaJarvis» на вашем Яндекс Диске.</p>
+    <p>Колонка выгружает короткие записи и длительный фон в отдельную папку «Приложения / AlisaStation» на вашем Яндекс Диске.</p>
   </div>
   <div class="sec-b">
     {#if result?.connected}
@@ -202,7 +202,7 @@
           <a class="btn ghost" href="https://disk.yandex.ru/" target="_blank" rel="noopener noreferrer">Открыть Диск</a>
           <button id="bg-connect" type="button" class="btn primary" disabled={pending} onclick={connect}>Подключить</button>
         </span>
-        <small>Колонка получит доступ только к папке «Приложения / YaJarvis». Если вы ещё не пользовались Диском, сначала откройте его и пройдите первый вход.</small>
+        <small>Колонка получит доступ только к папке «Приложения / AlisaStation». Если вы ещё не пользовались Диском, сначала откройте его и пройдите первый вход.</small>
       </div>
     {:else if !error}
       <p class="note" role="status">Проверяю подключение…</p>

@@ -409,7 +409,7 @@
     <aside bind:this={card} class={styles.wizCard}
       style:left={position ? position.left + "px" : undefined}
       style:bottom={position ? position.bottom + "px" : undefined}
-      style:max-height={position ? Math.min(position.maxHeight, 490) + "px" : undefined} role="region" aria-label="Интерактивный мастер настройки YaJarvis">
+      style:max-height={position ? Math.min(position.maxHeight, 490) + "px" : undefined} role="region" aria-label="Интерактивный мастер настройки AlisaStation">
       <div>
         <div class={styles.top}>
           <span class={styles.stepLabel}>Шаг {step + 1} из {TOTAL_STEPS} · {stepMeta[step].short}</span>

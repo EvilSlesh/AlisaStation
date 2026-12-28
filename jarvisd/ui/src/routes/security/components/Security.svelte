@@ -88,7 +88,7 @@
       <a id="sec-github" class="btn" href="https://github.com/EvilSlesh/AlisaStation" target="_blank" rel="noopener noreferrer">
         Поставить звезду {@html icon("ext")}
       </a>
-      <small>Исходный код, обсуждения и новые релизы YaJarvis.</small>
+      <small>Исходный код, обсуждения и новые релизы AlisaStation.</small>
     </div>
   </div>
 </section>

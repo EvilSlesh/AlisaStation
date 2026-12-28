@@ -3,7 +3,7 @@
   "name": "Монетка и кубик",
   "version": "1.1.0",
   "description": "Подбросить монетку, бросить кубик, выбрать случайное число. Заодно самый простой пример плагина.",
-  "author": "YaJarvis",
+  "author": "AlisaStation",
   "homepage": "https://github.com/EvilSlesh/AlisaStation/tree/main/plugins/dice",
   "kind": "lua",
   "main": "main.lua",

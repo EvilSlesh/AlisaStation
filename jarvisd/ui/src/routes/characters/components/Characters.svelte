@@ -126,7 +126,8 @@
   function openPart(key, name) {
     if (partBusy) return;
     partEditing = { key, name };
-    partText = (S.prompt_parts || {})[key] || "";
+    const own = (S.prompt_parts || {})[key];
+    partText = own !== undefined ? own : (S.prompt_part_defaults || {})[key] || "";
     partError = "";
     partDialog.showModal();
   }
@@ -183,15 +184,15 @@
     <div class="f">
       <label class="lbl" for="part-text">Текст части</label>
       <textarea class="big" id="part-text" bind:value={partText} disabled={partBusy}
-        placeholder={((S.prompt_part_defaults || {})[partEditing?.key]) || "Встроенное значение: оставь пустым, чтобы использовать его."}></textarea>
-      <p class="note">Пусто — встроенное значение ядра. Плейсхолдер {'{phrase}'} подставится словом активации.</p>
+        placeholder={(S.prompt_part_defaults || {})[partEditing?.key] ? "" : "Значение нигде не задано — впишите свой текст или оставьте пустым."}></textarea>
+      <p class="note">Поле предзаполнено значением ядра. Правка создаёт ваше переопределение; «Сбросить» вернёт значение ядра. Плейсхолдер {'{phrase}'} подставится словом активации.</p>
     </div>
     {#if partError}
       <p class="err" role="alert">{partError}</p>
     {/if}
     <div class="row">
       <button class="btn primary save" type="submit" disabled={partBusy}>Сохранить</button>
-      <button class="btn ghost" type="button" onclick={() => savePart(true)} disabled={partBusy}>Сбросить к встроенной</button>
+      <button class="btn ghost" type="button" onclick={() => savePart(true)} disabled={partBusy}>Сбросить к значениям ядра</button>
       <span class="spacer"></span>
       <button class="btn ghost" type="button" onclick={() => partDialog.close()} disabled={partBusy}>Закрыть</button>
     </div>
