@@ -184,7 +184,7 @@
       <label class="lbl" for="part-text">Текст части</label>
       <textarea class="big" id="part-text" bind:value={partText} disabled={partBusy}
         placeholder={((S.prompt_part_defaults || {})[partEditing?.key]) || "Встроенное значение: оставь пустым, чтобы использовать его."}></textarea>
-      <p class="note">Пусто — встроенное значение ядра. Плейсхолдер {phrase} подставится словом активации.</p>
+      <p class="note">Пусто — встроенное значение ядра. Плейсхолдер {'{phrase}'} подставится словом активации.</p>
     </div>
     {#if partError}
       <p class="err" role="alert">{partError}</p>
