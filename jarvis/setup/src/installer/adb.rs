@@ -142,21 +142,30 @@ fn cache_dir() -> Option<PathBuf> {
         .filter(|dir| !dir.is_empty())
         .map(PathBuf::from)
         .or_else(|| env::var_os("HOME").map(|home| PathBuf::from(home).join(".cache")));
-    // Кэш platform-tools. Новое имя папки; если кэш остался от установки под прежним именем —
-    // переиспользуем его (ищем по содержимому, без хардкода старого имени), чтобы не перекачивать зря.
+    // Кэш platform-tools. Предпочитаем полный кэш: сначала под новым именем, затем среди
+    // кэшей прежних установок (ищем по содержимому, без хардкода старого имени). Недостаточный
+    // кэш не выбран, если полный есть; самый первый кандидат перекачается при установке.
     base.filter(|path| path.is_absolute()).and_then(|path| {
         let direct = path.join("AlisaStation/platform-tools");
+        let mut candidates = Vec::new();
         if direct.exists() {
-            return Some(direct);
+            candidates.push(direct.clone());
         }
-        let legacy = match std::fs::read_dir(path) {
-            Ok(rd) => rd
-                .flatten()
-                .map(|entry| entry.path())
-                .find(|parent| parent.join("platform-tools").exists()),
-            Err(_) => None,
-        };
-        Some(legacy.unwrap_or(direct))
+        if let Ok(rd) = std::fs::read_dir(path.as_path()) {
+            for entry in rd.flatten() {
+                let p = entry.path().join("platform-tools");
+                if p.exists() {
+                    candidates.push(p);
+                }
+            }
+        }
+        candidates
+            .into_iter()
+            .find(|p| complete(p))
+            .or_else(|| {
+                let direct = path.join("AlisaStation/platform-tools");
+                Some(direct)
+            })
     })
 }
 
@@ -255,6 +264,11 @@ fn install(cache: &Path, bytes: &[u8]) -> Result<PathBuf, String> {
         if written != size {
             return Err(format!("Файл Android Platform Tools повреждён ({name})"));
         }
+    }
+    // На Windows переименование поверх непустой каталог не принимает (os error 145),
+    // а до этой точки доходят только с недостаточным кэшем — сносим его и клаём свежий.
+    if cache.exists() {
+        let _ = fs::remove_dir_all(cache);
     }
     if let Err(error) = fs::rename(&scratch.0, cache)
         && !complete(cache)
