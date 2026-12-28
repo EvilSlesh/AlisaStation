@@ -79,7 +79,7 @@ jobs:
           cat zigwrap/calls.log 2>/dev/null || true
           [ $RC -eq 0 ] || exit $RC
           mkdir -p ../build/setup
-          cp "$REL/${{ matrix.bin }}" "../build/setup/JarvisSetup-${{ matrix.asset }}"
+          cp "$REL/${{ matrix.bin }}" "../build/setup/AlisaStationSetup-${{ matrix.asset }}"
       - uses: actions/upload-artifact@v4
         with:
           name: setup-${{ matrix.asset }}
@@ -101,9 +101,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          (cd build/release && sha256sum JarvisSetup-* >> SHA256SUMS)
+          (cd build/release && sha256sum AlisaStationSetup-* >> SHA256SUMS)
           if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release create "$GITHUB_REF_NAME" build/release/* --verify-tag --title "YaJarvis ${GITHUB_REF_NAME#v}" --notes-file "docs/releases/${GITHUB_REF_NAME#v}.md"
+            gh release create "$GITHUB_REF_NAME" build/release/* --verify-tag --title "AlisaStation ${GITHUB_REF_NAME#v}" --notes-file "docs/releases/${GITHUB_REF_NAME#v}.md"
           fi
           sh scripts/counter-assets.sh "${GITHUB_REF_NAME#v}"
           gh workflow run stats.yml --ref main || true

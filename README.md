@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/EvilSlesh/AlisaStation/releases/latest/download/JarvisSetup-windows-amd64.exe"><img src="docs/readme/btn-download.png" height="44" alt="Скачать JarvisSetup.exe"></a>&nbsp;&nbsp;
+  <a href="https://github.com/EvilSlesh/AlisaStation/releases/latest/download/AlisaStationSetup-windows-amd64.exe"><img src="docs/readme/btn-download.png" height="44" alt="Скачать AlisaStationSetup.exe"></a>&nbsp;&nbsp;
   <a href="https://docs.neewfpv.com/yajarvis/"><img src="docs/readme/btn-wiki.png" height="44" alt="Открыть Вики"></a>&nbsp;&nbsp;
   <a href="https://t.me/+xAN2r1SymYY5NTli"><img src="docs/readme/btn-tg-channel.png" height="44" alt="Telegram-канал"></a>&nbsp;&nbsp;
   <a href="https://t.me/+G8Ob8LbysApmZDdi"><img src="docs/readme/btn-tg-chat.png" height="44" alt="Поддержка 24/7"></a>&nbsp;&nbsp;
@@ -42,12 +42,12 @@
 
 <p align="center">
   <a href="https://docs.neewfpv.com/yajarvis/install/">
-    <img src="docs/readme/install.png" alt="Как установить YaJarvis: проверьте модель, запустите JarvisSetup, откройте панель" width="100%">
+    <img src="docs/readme/install.png" alt="Как установить AlisaStation: проверьте модель, запустите AlisaStationSetup, откройте панель" width="100%">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/EvilSlesh/AlisaStation/releases/latest/download/JarvisSetup-windows-amd64.exe"><img src="docs/readme/btn-install-win.png" height="40" alt="JarvisSetup.exe (Windows)"></a>&nbsp;
+  <a href="https://github.com/EvilSlesh/AlisaStation/releases/latest/download/AlisaStationSetup-windows-amd64.exe"><img src="docs/readme/btn-install-win.png" height="40" alt="AlisaStationSetup.exe (Windows)"></a>&nbsp;
   <a href="https://github.com/EvilSlesh/AlisaStation/releases/latest"><img src="docs/readme/btn-install-unix.png" height="40" alt="macOS / Linux"></a>&nbsp;
   <a href="https://hackalice.me/"><img src="docs/readme/btn-install-root.png" height="40" alt="Получить root (hackalice.me)"></a>&nbsp;
   <a href="https://docs.neewfpv.com/yajarvis/install/"><img src="docs/readme/btn-install-guide.png" height="40" alt="Быстрый старт"></a>
