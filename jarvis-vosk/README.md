@@ -9,7 +9,7 @@
 ## Home Assistant OS / Supervised
 
 1. Нажмите кнопку или добавьте репозиторий вручную:
-   [![Добавить репозиторий](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fnewfpv%2FYaJarvis)
+   [![Добавить репозиторий](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FEvilSlesh%2FAlisaStation)
    («Настройки → Дополнения → Магазин дополнений → ⋮ → Репозитории» → `https://github.com/EvilSlesh/AlisaStation`).
 2. Установите «Jarvis Vosk» и нажмите «Запустить». Первая сборка занимает несколько минут.
 
