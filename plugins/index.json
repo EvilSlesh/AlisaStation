@@ -1,4 +1,4 @@
-{
+﻿{
   "api": 1,
   "plugins": [
     {
@@ -6,7 +6,7 @@
       "category": "info",
       "name": "Погода",
       "kind": "lua",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "size": 3540,
       "icon": "cloud",
       "recommended": true,
