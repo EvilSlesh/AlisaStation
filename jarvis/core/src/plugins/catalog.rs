@@ -23,9 +23,9 @@ fn official_url_at(reference: &str, path: &str) -> String {
     )
 }
 
-/// Каждый официальный плагин — свой репозиторий у владельца ядра: `newfpv/yajarvis-plugin-<id>`.
+/// Каждый официальный плагин — свой репозиторий у владельца ядра: `EvilSlesh/AlisaStation-plugin-<id>`.
 pub fn official_source(id: &str) -> String {
-    let owner = crate::DEFAULT_REPO.split('/').next().unwrap_or("newfpv");
+    let owner = crate::DEFAULT_REPO.split('/').next().unwrap_or("EvilSlesh");
     format!("{owner}/yajarvis-plugin-{id}")
 }
 
@@ -224,7 +224,7 @@ async fn fetch_official() -> Result<Vec<Value>, String> {
 pub const OFFICIAL_TOPIC: &str = "yajarvis-official-plugin";
 
 async fn official_repos(api_base: &str) -> Result<Value, String> {
-    let owner = crate::DEFAULT_REPO.split('/').next().unwrap_or("newfpv");
+    let owner = crate::DEFAULT_REPO.split('/').next().unwrap_or("EvilSlesh");
     crate::net::get_json(&format!(
         "{}/search/repositories?per_page=100&q=topic%3A{OFFICIAL_TOPIC}+user%3A{owner}",
         api_base.trim_end_matches('/')
@@ -494,7 +494,7 @@ mod tests {
     #[test]
     fn official_plugins_come_from_their_own_repositories() {
         let items = official_items(&json!({"plugins":[{"id":"weather","kind":"lua","name":"Погода","version":"1.2.0"}]})).unwrap();
-        assert_eq!(items[0]["source"], "newfpv/yajarvis-plugin-weather");
+        assert_eq!(items[0]["source"], "EvilSlesh/AlisaStation-plugin-weather");
         assert_eq!(items[0]["repo"], crate::DEFAULT_REPO);
         assert!(valid_repo(items[0]["source"].as_str().unwrap()));
         assert_eq!(items[0]["author"], "YaJarvis");
@@ -508,13 +508,13 @@ mod tests {
         ]}))
         .unwrap();
         apply_repo_stats(&mut items, &json!({"items":[
-            {"full_name":"newfpv/yajarvis-plugin-weather","stargazers_count":7,"pushed_at":"2026-12-14T10:00:00Z",
-             "html_url":"https://github.com/newfpv/yajarvis-plugin-weather"},
+            {"full_name":"EvilSlesh/AlisaStation-plugin-weather","stargazers_count":7,"pushed_at":"2026-12-14T10:00:00Z",
+             "html_url":"https://github.com/EvilSlesh/AlisaStation-plugin-weather"},
             {"full_name":"someone/yajarvis-plugin-dice-fork","stargazers_count":99,"pushed_at":"2026-12-01T00:00:00Z"}
         ]}));
         assert_eq!(items[0]["stars"], 7);
         assert_eq!(items[0]["updated"], "2026-12-14T10:00:00Z");
-        assert_eq!(items[0]["url"], "https://github.com/newfpv/yajarvis-plugin-weather");
+        assert_eq!(items[0]["url"], "https://github.com/EvilSlesh/AlisaStation-plugin-weather");
         assert!(items[1]["stars"].is_null() && items[1]["updated"].is_null());
         apply_repo_stats(&mut items, &json!({"message":"API rate limit exceeded"}));
         assert_eq!(items[0]["stars"], 7);

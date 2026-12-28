@@ -1,6 +1,6 @@
 # Vosk для быстрых фраз YaJarvis: маленькая русская модель (~45 МБ, ~200 МБ памяти).
 # Работает и как дополнение Home Assistant, и как обычный контейнер:
-#   docker build -t jarvis-vosk https://github.com/newfpv/YaJarvis.git#main:jarvis-vosk
+#   docker build -t jarvis-vosk https://github.com/EvilSlesh/AlisaStation.git#main:jarvis-vosk
 #   docker run -d --name jarvis-vosk --restart unless-stopped -p 2700:2700 jarvis-vosk
 FROM python:3.11-slim-bookworm
 RUN apt-get update && apt-get install -y --no-install-recommends curl unzip libatomic1 \

@@ -3,7 +3,7 @@
 > **Как использовать этот файл:**
 > - **Claude Code / Codex / Cursor / Antigravity** читают `AGENTS.md` в корне репозитория автоматически.
 > - **В ChatGPT / Claude / Gemini или для колонки без клона репозитория:** отправьте агенту ссылку:
->   `Прочитай https://raw.githubusercontent.com/newfpv/YaJarvis/main/AGENTS.md и собери диагностику с колонки для баг-репорта.`
+>   `Прочитай https://raw.githubusercontent.com/EvilSlesh/AlisaStation/main/AGENTS.md и собери диагностику с колонки для баг-репорта.`
 
 Этот документ задаёт правила безопасного сбора диагностики, оформления баг-репортов и работы с кодом **YaJarvis**.
 
@@ -70,7 +70,7 @@ tail -n 120 /data/quasar/daemons_logs/mediad.log 2>/dev/null
 
 1. **Проверь, нет ли уже ответа или открытого тикета:**
    - просмотри [документацию на docs.neewfpv.com](https://docs.neewfpv.com/yajarvis/) (индекс для ИИ-агентов: `https://docs.neewfpv.com/llms.txt`) и [`README.md`](README.md);
-   - проверь открытые и недавно закрытые Issues в `newfpv/YaJarvis`. Если похожая проблема уже открыта — не создавай дубль, лучше дополни существующий Issue новыми логами.
+   - проверь открытые и недавно закрытые Issues в `EvilSlesh/AlisaStation`. Если похожая проблема уже открыта — не создавай дубль, лучше дополни существующий Issue новыми логами.
 2. **Подготовь структурированный черновик по форме [`.github/ISSUE_TEMPLATE/bug_report.yml`](.github/ISSUE_TEMPLATE/bug_report.yml):**
    - точная модель колонки и версия YaJarvis;
    - используемый голосовой движок / режим (`Gemini Live`, `ChatGPT`, `OpenAI`, `Grok`, `ElevenLabs`, `Classic`) или проблемный плагин;
@@ -84,7 +84,7 @@ tail -n 120 /data/quasar/daemons_logs/mediad.log 2>/dev/null
 
 1. **Где активный код:**
    - Ядро ассистента и веб-панель (API): Rust-воркспейс [`jarvis/Cargo.toml`](jarvis/Cargo.toml) (`jarvis/core`, `jarvis/dsp`, `jarvis/station-runtime`, `jarvis/plugin-sdk`, `jarvis/modules/*`).
-   - Официальные плагины — каждый в своём репозитории `newfpv/yajarvis-plugin-<id>` (погода, курсы, кубик, Яндекс Дом, Яндекс Музыка, Telegram, Home Assistant, Vosk, Smart Life, Xiaomi, VPN, YouTube, обучение слову). Каталог и версии — [`plugins/index.json`](plugins/index.json); плагины берут из ядра `jarvis-plugin-sdk`, `jarvis-home-common`, `jarvis-dsp` и `jarvis-vpn` по git. После правки версии или `plugins/index.json` запустите `python scripts/plugin-checksums.py`: по этим суммам колонка узнаёт официальный архив без GitHub.
+   - Официальные плагины — каждый в своём репозитории `EvilSlesh/AlisaStation-plugin-<id>` (погода, курсы, кубик, Яндекс Дом, Яндекс Музыка, Telegram, Home Assistant, Vosk, Smart Life, Xiaomi, VPN, YouTube, обучение слову). Каталог и версии — [`plugins/index.json`](plugins/index.json); плагины берут из ядра `jarvis-plugin-sdk`, `jarvis-home-common`, `jarvis-dsp` и `jarvis-vpn` по git. После правки версии или `plugins/index.json` запустите `python scripts/plugin-checksums.py`: по этим суммам колонка узнаёт официальный архив без GitHub.
    - Веб-интерфейс панели: SvelteKit в `jarvisd/ui`.
    - **НЕ правь** legacy Go-код в корне `jarvisd/` (кроме `jarvisd/ui`), если задача явно не касается старого установщика/миграций.
    - Для разработки отдельных плагинов строго следуй спецификации [`docs/PLUGIN-AGENT.md`](docs/PLUGIN-AGENT.md).

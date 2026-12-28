@@ -147,7 +147,7 @@ curl -b jarvis.cookie -X PUT -H 'X-Jarvis: 1' -H 'Content-Type: application/json
 |---|---|
 | `GET /api/plugins` | Установленные |
 | `GET /api/plugins/catalog` | Каталог |
-| `POST /api/plugins/install` | `{"id":"weather","repo":"newfpv/YaJarvis"}`, для обновления ещё `"update": true` |
+| `POST /api/plugins/install` | `{"id":"weather","repo":"EvilSlesh/AlisaStation"}`, для обновления ещё `"update": true` |
 | `POST /api/plugins/{id}/enable` | `{"on": true}` |
 | `POST /api/plugins/{id}/settings` | Поля настроек плагина |
 | `DELETE /api/plugins/{id}` | Удалить |

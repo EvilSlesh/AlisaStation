@@ -330,7 +330,7 @@ mod tests {
                 BackupPlugin {
                     id: "vpn".into(),
                     kind: "rust".into(),
-                    source: "newfpv/YaJarvis".into(),
+                    source: "EvilSlesh/AlisaStation".into(),
                     official: true,
                     version: "0.3.4".into(),
                     enabled: true,
@@ -346,7 +346,7 @@ mod tests {
                 BackupPlugin {
                     id: "weather".into(),
                     kind: "lua".into(),
-                    source: "newfpv/YaJarvis".into(),
+                    source: "EvilSlesh/AlisaStation".into(),
                     official: true,
                     version: "1.1.0".into(),
                     enabled: true,

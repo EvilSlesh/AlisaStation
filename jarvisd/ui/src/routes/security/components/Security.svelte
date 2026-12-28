@@ -85,7 +85,7 @@
     </div>
     <div class="f">
       <label for="sec-github">Проект на GitHub</label>
-      <a id="sec-github" class="btn" href="https://github.com/newfpv/YaJarvis" target="_blank" rel="noopener noreferrer">
+      <a id="sec-github" class="btn" href="https://github.com/EvilSlesh/AlisaStation" target="_blank" rel="noopener noreferrer">
         Поставить звезду {@html icon("ext")}
       </a>
       <small>Исходный код, обсуждения и новые релизы YaJarvis.</small>

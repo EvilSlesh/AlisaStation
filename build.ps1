@@ -29,7 +29,7 @@ foreach ($arch in $arches) {
     }
 }
 $version = if ($env:VERSION) { $env:VERSION -creplace '^v' } else { 'dev' }
-$repo = if ($env:REPO) { $env:REPO } else { 'newfpv/YaJarvis' }
+$repo = if ($env:REPO) { $env:REPO } else { 'EvilSlesh/AlisaStation' }
 $zigName = if ($env:ZIG) { $env:ZIG } else { 'zig' }
 $zig = (Get-Command $zigName -CommandType Application | Select-Object -First 1).Source
 foreach ($name in 'cargo', 'cmake', 'ninja', 'python', 'tar.exe') {
@@ -192,7 +192,7 @@ sys.exit(subprocess.call(command + args))
         Write-LfFile (Join-Path $out $name) ($content.Replace('__REPO__', $repo))
     }
     Invoke-BuildTool tar.exe -czf (Join-Path $out 'THIRD_PARTY_NOTICES.tar.gz') LICENSE LICENSES THIRD_PARTY.md CREDITS.md
-    # Официальные плагины выпускаются в своих репозиториях (newfpv/yajarvis-plugin-<id>).
+    # Официальные плагины выпускаются в своих репозиториях (EvilSlesh/AlisaStation-plugin-<id>).
     $assets = @(
         Get-ChildItem -LiteralPath $out -Filter 'station-*.zip' -File | Sort-Object Name | Select-Object -ExpandProperty Name
         $coreAssets

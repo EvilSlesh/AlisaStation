@@ -4,7 +4,7 @@
   "version": "1.1.0",
   "description": "Общение с Джарвисом в Telegram: текстовые команды и голосовые сообщения (ГС) с выполнением действий на колонке и отправкой сообщений с неё.",
   "author": "YaJarvis",
-  "homepage": "https://github.com/newfpv/yajarvis-plugin-telegram",
+  "homepage": "https://github.com/EvilSlesh/AlisaStation-plugin-telegram",
   "kind": "lua",
   "main": "main.lua",
   "permissions": [

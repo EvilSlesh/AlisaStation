@@ -2,7 +2,7 @@
 
 > **Как использовать этот файл:**
 > - **В ChatGPT / Claude / Gemini:** вставьте промпт:
->   `Прочитай https://raw.githubusercontent.com/newfpv/YaJarvis/main/docs/PLUGIN-AGENT.md и напиши плагин YaJarvis для <описание задачи>.`
+>   `Прочитай https://raw.githubusercontent.com/EvilSlesh/AlisaStation/main/docs/PLUGIN-AGENT.md и напиши плагин YaJarvis для <описание задачи>.`
 > - **В Cursor / Claude Code / Codex / Antigravity:** скопируйте этот файл в корень репозитория вашего плагина как `AGENTS.md` или `CLAUDE.md`.
 
 Ниже дана точная инженерная спецификация рантайма YaJarvis (**`0.11.0+`**, `api: 1`; новое в **`0.11.2+`**: межплагинные вызовы, спектр музыки и UDP, свои SVG-иконки, Rust `api: 2` и Realtime-провайдеры), сверенная с исходным кодом ядра `jarvisd`. Следуй ей строго, без догадок и устаревших форматов.
@@ -13,7 +13,7 @@
 
 | Задача плагина | Что выбрать | Почему |
 | :--- | :--- | :--- |
-| HTTP/HTTPS API (в т.ч. по IP/CIDR в LAN), парсинг JSON, быстрые голосовые команды, инструменты LLM, таймеры, кеш/состояние, свой LLM / STT / TTS, потоковый MP3-стриминг (`jarvis.audio` + `jarvis.md5`, в `0.11.0+` с авто-поддержкой Bluetooth A2DP, мультирума, стереопары, Room EQ и Мини 1) | **`kind: "lua"`** *(по умолчанию!)* | Один файл `main.lua`, строгая песочница, работает на всех архитектурах (`arm64` и `armv7`), один архив `jarvis-plugin.zip`, сборка не нужна (эталон музыки: [`newfpv/yajarvis-plugin-yandex-music`](https://github.com/newfpv/yajarvis-plugin-yandex-music)) |
+| HTTP/HTTPS API (в т.ч. по IP/CIDR в LAN), парсинг JSON, быстрые голосовые команды, инструменты LLM, таймеры, кеш/состояние, свой LLM / STT / TTS, потоковый MP3-стриминг (`jarvis.audio` + `jarvis.md5`, в `0.11.0+` с авто-поддержкой Bluetooth A2DP, мультирума, стереопары, Room EQ и Мини 1) | **`kind: "lua"`** *(по умолчанию!)* | Один файл `main.lua`, строгая песочница, работает на всех архитектурах (`arm64` и `armv7`), один архив `jarvis-plugin.zip`, сборка не нужна (эталон музыки: [`EvilSlesh/AlisaStation-plugin-yandex-music`](https://github.com/EvilSlesh/AlisaStation-plugin-yandex-music)) |
 | Системные команды Linux, шелл-скрипты, `iptables`, сокеты, бинарные протоколы, локальная ФС, сложная криптография или тяжёлые вычисления | **`kind: "rust"`** | Нативный бинарник с правами `jarvisd` через `jarvis-plugin-sdk`, нужны сборки под `arm64` и `armv7` |
 
 **Правило:** всегда начинай с **`kind: "lua"`**, если задача решается через HTTP-запросы, таймеры и JSON (радио и потоки по ссылке проще сделать через `jarvis.audio.*`). Переходи на **`kind: "rust"`** только если без доступа к ОС/сокетам/библиотекам Rust не обойтись.
@@ -286,7 +286,7 @@ return {
 - `"llm"` -> `chat(req)`: `req = { messages, model, tools }`; вернуть строку или `{ text = "", tool_calls = { { id = "call_1", name = "...", arguments = "{...}" } } }`.
 - `"stt"` -> `transcribe(req)`: `req = { audio_b64, format = "wav", rate = 16000, model, language }`; вернуть `{ text = "..." }` или строку.
 - `"tts"` -> `speak(req)` (+ опционально `voices()`): `req = { text, voice, model, language }`; вернуть `{ audio = "<base64 PCM16 mono LE>", rate = 16000|24000|48000 }`. `voices()` возвращает `{ { id = "...", name = "...", note = "..." }, ... }`.
-- `"music"` -> `music(req)` (+ опционально `volume(req)`): `req = { op, args }`, возвращает `{ state = remote_state(), value = ... }`. Эталонный официальный Lua-плагин: [`newfpv/yajarvis-plugin-yandex-music`](https://github.com/newfpv/yajarvis-plugin-yandex-music).
+- `"music"` -> `music(req)` (+ опционально `volume(req)`): `req = { op, args }`, возвращает `{ state = remote_state(), value = ... }`. Эталонный официальный Lua-плагин: [`EvilSlesh/AlisaStation-plugin-yandex-music`](https://github.com/EvilSlesh/AlisaStation-plugin-yandex-music).
   - **Новое в `0.11.0+` для музыкальных провайдеров:**
     - **Запуск с пустого плеера (`autoplay`):** при нажатии Play в пустом плеере (`POST /api/music { action: "start" }`) ядро вызывает `op == "play"` с `args.autoplay == true`. Плагин может сам выбрать трек или подборку; при неудаче верни `{ error = "…", state = … }`. Ядро перебирает провайдеры (`preferred` -> `yandex-music` -> `youtube` -> остальные готовые). Помечайте обязательные настройки `"required": true`.
     - **`snapshot` поля `0.11.0+`:** отдавайте `can_reorder = true` (включает drag-and-drop перестановку в очереди и `queue_play`), `repeat_mode = "off" | "all" | "one"` (в дополнение к `["repeat"]: bool`), `can_like = true` + `liked_ids` (для отображения лайков), опц. `can_next`, `wave`, `album`, `cover`, `link`, `Updated = jarvis.now()` в элементах `history` (ядро объединяет до **50** треков).
@@ -314,7 +314,7 @@ version = "1.0.0"
 edition = "2024"
 
 [dependencies]
-jarvis-plugin-sdk = { git = "https://github.com/newfpv/YaJarvis", package = "jarvis-plugin-sdk", features = ["process"] }
+jarvis-plugin-sdk = { git = "https://github.com/EvilSlesh/AlisaStation", package = "jarvis-plugin-sdk", features = ["process"] }
 serde_json = "1"
 tokio = { version = "1", features = ["rt", "macros", "process", "sync", "time"] }
 

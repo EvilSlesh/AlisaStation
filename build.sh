@@ -2,7 +2,7 @@
 # Build release assets for Linux-based Stations. Desktop installers build natively.
 set -eu
 cd "$(dirname "$0")"
-: "${VERSION:=dev}" "${REPO:=newfpv/YaJarvis}" "${ZIG:=zig}"
+: "${VERSION:=dev}" "${REPO:=EvilSlesh/AlisaStation}" "${ZIG:=zig}"
 VERSION=${VERSION#v}
 export JARVIS_VERSION="$VERSION" JARVIS_REPO="$REPO"
 if [ -z "${JARVIS_CATALOG_REF:-}" ] && [ "$(git branch --show-current 2>/dev/null || true)" = prebeta ]; then
@@ -107,6 +107,6 @@ for file in install.sh install.ps1; do
     sed "s#__REPO__#$REPO#g" "installer/$file" | tr -d '\r' > "$out/$file"
 done
 tar -czf "$out/THIRD_PARTY_NOTICES.tar.gz" LICENSE LICENSES THIRD_PARTY.md CREDITS.md
-# Официальные плагины выпускаются в своих репозиториях (newfpv/yajarvis-plugin-<id>).
+# Официальные плагины выпускаются в своих репозиториях (EvilSlesh/AlisaStation-plugin-<id>).
 # core_assets contains only names formed from the two known architectures.
 (cd "$out" && sha256sum station-*.zip $core_assets vqe_tap-*.so jarvis-vqe-* jarvis-bio-* jarvisd.sh install.* rust-builds.json THIRD_PARTY_NOTICES.tar.gz > SHA256SUMS)

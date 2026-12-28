@@ -7705,7 +7705,7 @@ mod tests {
         std::fs::create_dir_all(&plugin).unwrap();
         std::fs::write(plugin.join("plugin.json"),
             r#"{"id":"yandexhome","name":"Дом","version":"1","kind":"lua","category":"home","main":"main.lua","provides":["yandexhome"]}"#).unwrap();
-        std::fs::write(dir.join("plugins.json"), r#"{"yandexhome":{"enabled":true,"official":true,"source":"newfpv/YaJarvis"}}"#).unwrap();
+        std::fs::write(dir.join("plugins.json"), r#"{"yandexhome":{"enabled":true,"official":true,"source":"EvilSlesh/AlisaStation"}}"#).unwrap();
         std::fs::write(plugin.join("main.lua"), r#"local n = 0
 return {service = function(r)
   if r.params.op ~= 'fast' then return nil end
@@ -7746,7 +7746,7 @@ end}"#).unwrap();
         std::fs::create_dir_all(&plugin).unwrap();
         std::fs::write(plugin.join("plugin.json"),
             r#"{"id":"yandexhome","name":"Фразы","version":"1","kind":"lua","category":"home","main":"main.lua","provides":["yandexhome"]}"#).unwrap();
-        std::fs::write(dir.join("plugins.json"), r#"{"yandexhome":{"enabled":true,"official":true,"source":"newfpv/YaJarvis"}}"#).unwrap();
+        std::fs::write(dir.join("plugins.json"), r#"{"yandexhome":{"enabled":true,"official":true,"source":"EvilSlesh/AlisaStation"}}"#).unwrap();
         std::fs::write(plugin.join("main.lua"), r#"local known, n = {}, 0
 local said = {
   {'включи блютуз', 'включи пылесос'}, {'выключи блютуз', 'выключи пылесос'},

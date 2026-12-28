@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/newfpv/YaJarvis/releases/latest/download/JarvisSetup-windows-amd64.exe"><img src="docs/readme/btn-download.png" height="44" alt="Скачать JarvisSetup.exe"></a>&nbsp;&nbsp;
+  <a href="https://github.com/EvilSlesh/AlisaStation/releases/latest/download/JarvisSetup-windows-amd64.exe"><img src="docs/readme/btn-download.png" height="44" alt="Скачать JarvisSetup.exe"></a>&nbsp;&nbsp;
   <a href="https://docs.neewfpv.com/yajarvis/"><img src="docs/readme/btn-wiki.png" height="44" alt="Открыть Вики"></a>&nbsp;&nbsp;
   <a href="https://t.me/+xAN2r1SymYY5NTli"><img src="docs/readme/btn-tg-channel.png" height="44" alt="Telegram-канал"></a>&nbsp;&nbsp;
   <a href="https://t.me/+G8Ob8LbysApmZDdi"><img src="docs/readme/btn-tg-chat.png" height="44" alt="Поддержка 24/7"></a>&nbsp;&nbsp;
@@ -47,8 +47,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/newfpv/YaJarvis/releases/latest/download/JarvisSetup-windows-amd64.exe"><img src="docs/readme/btn-install-win.png" height="40" alt="JarvisSetup.exe (Windows)"></a>&nbsp;
-  <a href="https://github.com/newfpv/YaJarvis/releases/latest"><img src="docs/readme/btn-install-unix.png" height="40" alt="macOS / Linux"></a>&nbsp;
+  <a href="https://github.com/EvilSlesh/AlisaStation/releases/latest/download/JarvisSetup-windows-amd64.exe"><img src="docs/readme/btn-install-win.png" height="40" alt="JarvisSetup.exe (Windows)"></a>&nbsp;
+  <a href="https://github.com/EvilSlesh/AlisaStation/releases/latest"><img src="docs/readme/btn-install-unix.png" height="40" alt="macOS / Linux"></a>&nbsp;
   <a href="https://hackalice.me/"><img src="docs/readme/btn-install-root.png" height="40" alt="Получить root (hackalice.me)"></a>&nbsp;
   <a href="https://docs.neewfpv.com/yajarvis/install/"><img src="docs/readme/btn-install-guide.png" height="40" alt="Быстрый старт"></a>
 </p>
@@ -58,12 +58,12 @@
 
 ```powershell
 # Windows (PowerShell)
-irm https://github.com/newfpv/YaJarvis/releases/latest/download/install.ps1 | iex
+irm https://github.com/EvilSlesh/AlisaStation/releases/latest/download/install.ps1 | iex
 ```
 
 ```sh
 # macOS и Linux
-curl -fsSL https://github.com/newfpv/YaJarvis/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/EvilSlesh/AlisaStation/releases/latest/download/install.sh | sh
 ```
 
 </details>
@@ -72,13 +72,13 @@ curl -fsSL https://github.com/newfpv/YaJarvis/releases/latest/download/install.s
 
 <p align="center">
   <a id="stats"></a>
-  <img src="https://raw.githubusercontent.com/newfpv/YaJarvis/stats-data/stats.svg" alt="Счётчик установок YaJarvis: колонки по моделям и версиям" width="100%">
+  <img src="https://raw.githubusercontent.com/EvilSlesh/AlisaStation/stats-data/stats.svg" alt="Счётчик установок YaJarvis: колонки по моделям и версиям" width="100%">
 </p>
 
 <details>
 <summary><sub>Как работает счётчик и как его отключить</sub></summary>
 
-<sub>При первом запуске и смене версии колонка один раз запрашивает пустой файл из служебного релиза <a href="https://github.com/newfpv/YaJarvis/releases/tag/stats">stats</a>, передавая только модель Станции и версию YaJarvis — без IP-адресов, ключей и идентификаторов. Отключается в панели в один клик: <strong>Настройки → Обновления → Счётчик установок</strong>.</sub>
+<sub>При первом запуске и смене версии колонка один раз запрашивает пустой файл из служебного релиза <a href="https://github.com/EvilSlesh/AlisaStation/releases/tag/stats">stats</a>, передавая только модель Станции и версию YaJarvis — без IP-адресов, ключей и идентификаторов. Отключается в панели в один клик: <strong>Настройки → Обновления → Счётчик установок</strong>.</sub>
 
 </details>
 
@@ -94,7 +94,7 @@ curl -fsSL https://github.com/newfpv/YaJarvis/releases/latest/download/install.s
   <a href="https://docs.neewfpv.com/yajarvis/"><img src="docs/readme/btn-wiki.png" height="44" alt="Открыть Вики"></a>&nbsp;&nbsp;
   <a href="https://t.me/+xAN2r1SymYY5NTli"><img src="docs/readme/btn-tg-channel.png" height="44" alt="Telegram-канал"></a>&nbsp;&nbsp;
   <a href="https://t.me/+G8Ob8LbysApmZDdi"><img src="docs/readme/btn-tg-chat.png" height="44" alt="Поддержка 24/7"></a>&nbsp;&nbsp;
-  <a href="https://github.com/newfpv/YaJarvis/issues"><img src="docs/readme/btn-issues.png" height="44" alt="GitHub Issues"></a>&nbsp;&nbsp;
+  <a href="https://github.com/EvilSlesh/AlisaStation/issues"><img src="docs/readme/btn-issues.png" height="44" alt="GitHub Issues"></a>&nbsp;&nbsp;
   <a href="https://www.donationalerts.com/r/newfpv"><img src="docs/readme/btn-donate.png" height="44" alt="Поддержать проект"></a>
 </p>
 

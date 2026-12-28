@@ -14,7 +14,7 @@ PLUGINS = Path(__file__).resolve().parent.parent / "plugins"
 
 def sums(item):
     name, version = item["id"], item["version"]
-    url = f"https://github.com/newfpv/yajarvis-plugin-{name}/releases/download/v{version}/SHA256SUMS"
+    url = f"https://github.com/EvilSlesh/AlisaStation-plugin-{name}/releases/download/v{version}/SHA256SUMS"
     with urllib.request.urlopen(url, timeout=30) as response:
         lines = response.read().decode().splitlines()
     found = []

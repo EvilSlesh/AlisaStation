@@ -92,9 +92,9 @@ class Fixture:
                 for k,n,i,d in [("weather","Погода","sun","Прогноз и погода сейчас"),("yandex-music","Яндекс Музыка","music","Треки, Моя волна и плейлисты"),
                     ("training","Обучение слова","mic","Своя фраза активации и дообучение")]]),
             "/api/plugins/catalog": dict(items=[
-                dict(id=k, repo="newfpv/YaJarvis" if o else "someone/tasks",
-                     source=f"newfpv/yajarvis-plugin-{k}" if o else "", name=n, description=d,
-                     category=c, official=o, stars=s, updated=u, author="newfpv" if o else "someone", version="1")
+                dict(id=k, repo="EvilSlesh/AlisaStation" if o else "someone/tasks",
+                     source=f"EvilSlesh/AlisaStation-plugin-{k}" if o else "", name=n, description=d,
+                     category=c, official=o, stars=s, updated=u, author="EvilSlesh" if o else "someone", version="1")
                 for k,n,d,c,o,s,u in [
                     ("weather","Погода","Прогноз и погода сейчас","info",True,40,"2026-12-01"),
                     ("yandex-music","Яндекс Музыка","Треки, Моя волна и плейлисты","media",True,90,"2026-12-10"),
@@ -1122,7 +1122,7 @@ def check(browser, width):
         assert not page.locator("main details:not(.fold), main :not(.fold) > summary").count(), (tab, width)
         if tab == "plugins":
             music = page.locator(".cat-t b a:text-is('Яндекс Музыка')")
-            expect(music).to_have_attribute("href", "https://github.com/newfpv/yajarvis-plugin-yandex-music")
+            expect(music).to_have_attribute("href", "https://github.com/EvilSlesh/AlisaStation-plugin-yandex-music")
             expect(music).to_have_attribute("target", "_blank")
             expect(page.locator(".cat-t b a[href='https://github.com/someone/tasks']")).to_have_text("Список дел")
             expect(page.locator(".cat-row:has(.cat-t b a:text-is('Яндекс Музыка')) .btn")).to_have_attribute("href", "/plugins/yandex-music")
@@ -1138,7 +1138,7 @@ def check(browser, width):
             page.wait_for_url("**/plugins/weather")
             visit("/plugins")
         if tab == "plugins/weather":
-            expect(page.locator("main h1 a")).to_have_attribute("href", "https://github.com/newfpv/yajarvis-plugin-weather")
+            expect(page.locator("main h1 a")).to_have_attribute("href", "https://github.com/EvilSlesh/AlisaStation-plugin-weather")
             expect(page.locator("main h1 a")).to_have_attribute("rel", "noopener noreferrer")
             devices_col = page.locator('[data-col-key="devices"]')
             devices_col.wait_for()
@@ -1196,7 +1196,7 @@ def check(browser, width):
             page.get_by_role("button", name="Остановить").click()
             page.get_by_text("Диагностика оборудования · остановлена", exact=False).wait_for()
         if tab == "plugins/training":
-            expect(page.locator("main h1 a")).to_have_attribute("href", "https://github.com/newfpv/yajarvis-plugin-training")
+            expect(page.locator("main h1 a")).to_have_attribute("href", "https://github.com/EvilSlesh/AlisaStation-plugin-training")
         if tab == "console":
             canvas = page.locator("main canvas")
             canvas.wait_for()
@@ -1352,7 +1352,7 @@ def check(browser, width):
             if dst == "charts?pin":
                 expect(page.get_by_label("Период графиков")).to_be_visible()
             if dst == "plugins/weather?pin":
-                expect(view.get_by_role("link", name="Репозиторий")).to_have_attribute("href", "https://github.com/newfpv/yajarvis-plugin-weather")
+                expect(view.get_by_role("link", name="Репозиторий")).to_have_attribute("href", "https://github.com/EvilSlesh/AlisaStation-plugin-weather")
         visit("/plugins?pin")
         page.locator("#view.pinned-page .cat-list").wait_for()
         expect(page.locator("#view.pinned-page > .ph h1")).to_be_hidden()

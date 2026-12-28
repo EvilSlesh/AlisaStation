@@ -106,14 +106,14 @@ mod tests {
         host.load().await;
         {
             let mut g = host.inner.lock().unwrap();
-            for (id, source, official) in [("mine", "author/radio", false), ("official", "newfpv/YaJarvis", true), ("local", "file", false)] {
+            for (id, source, official) in [("mine", "author/radio", false), ("official", "EvilSlesh/AlisaStation", true), ("local", "file", false)] {
                 let s = g.state.entry(id.into()).or_default();
                 s.source = source.into();
                 s.official = official;
             }
         }
         assert_eq!(host.release_source("mine"), Ok(("author/radio".into(), "1.2.0".into())));
-        assert_eq!(host.release_source("official"), Ok(("newfpv/yajarvis-plugin-official".into(), "1.2.0".into())));
+        assert_eq!(host.release_source("official"), Ok(("EvilSlesh/AlisaStation-plugin-official".into(), "1.2.0".into())));
         assert!(host.release_source("local").unwrap_err().contains("из файла"));
         assert!(host.release_source("other/../../x").is_err());
         host.stop_all().await;
