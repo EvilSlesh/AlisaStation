@@ -71,7 +71,7 @@ jobs:
       - uses: mlugg/setup-zig@v2
         if: matrix.zig
         with:
-          version: 0.15.2
+          version: 0.14.1
       - if: matrix.runner == 'ubuntu-latest' && !matrix.target
         run: cargo test --locked -p jarvis-setup
         working-directory: jarvis
@@ -91,10 +91,12 @@ jobs:
             L=$(echo "${{ matrix.target }}" | tr '[:upper:]' '[:lower:]' | tr '-' '_')
             REALZIG="$(command -v zig)"
             export REALZIG
+            export WRAPLOG="$(pwd)/calls.log"
+            : > "$WRAPLOG"
             mkdir -p zigwrap
             # ring для apple-таргетов зовёт "-arch arm64", а zig 0.15 знает только "aarch64";
             # плюс бывают вызовы "zig -E ..." без подкоманды — подставляем cc.
-            printf '%s\n' '#!/bin/sh' 'case "$1" in' 'cc|c++|ar|build|targets|version|env|fmt) ;;' '*) set -- cc "$@" ;;' 'esac' 'o=""' 'p=""' 'for a in "$@"; do' 'if [ "$p" = "-arch" ] && [ "$a" = "arm64" ]; then o="$o aarch64"; else o="$o $a"; fi' 'p="$a"' 'done' 'exec "$REALZIG" $o' > zigwrap/zig
+            printf '%s\n' '#!/bin/sh' 'echo "$@" >> "$WRAPLOG" 2>/dev/null || true' 'case "$1" in' 'cc|c++|ar|build|targets|version|env|fmt) ;;' '*) set -- cc "$@" ;;' 'esac' 'o=""' 'p=""' 'for a in "$@"; do' 'if [ "$p" = "-arch" ] && [ "$a" = "arm64" ]; then o="$o aarch64"; else o="$o $a"; fi' 'p="$a"' 'done' 'exec "$REALZIG" $o' > zigwrap/zig
             chmod +x zigwrap/zig
             export PATH="$(pwd)/zigwrap:$PATH"
             export CARGO_TARGET_${U}_LINKER="zig cc -target ${{ matrix.zig }}"
@@ -102,7 +104,12 @@ jobs:
             export CXX_${L}="zig c++ -target ${{ matrix.zig }}"
             export AR_${L}="zig ar"
           fi
+          set +e
           cargo build --locked --release -p jarvis-setup $TGT
+          RC=$?
+          set -e
+          cat zigwrap/calls.log 2>/dev/null || true
+          [ $RC -eq 0 ] || exit $RC
           mkdir -p ../build/setup
           cp "$REL/${{ matrix.bin }}" "../build/setup/JarvisSetup-${{ matrix.asset }}"
       - uses: actions/upload-artifact@v4
