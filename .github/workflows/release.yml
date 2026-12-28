@@ -48,16 +48,13 @@ jobs:
           - runner: ubuntu-24.04-arm
             asset: linux-arm64
             bin: jarvis-setup
-          - runner: ubuntu-latest
+          - runner: macos-15-intel
             asset: darwin-amd64
             bin: jarvis-setup
-            target: x86_64-apple-darwin
-            zig: x86_64-macos
-          - runner: ubuntu-latest
+          - runner: macos-15-intel
             asset: darwin-arm64
             bin: jarvis-setup
             target: aarch64-apple-darwin
-            zig: aarch64-macos
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
@@ -68,10 +65,6 @@ jobs:
       - run: npm ci
       - run: npm run build:installer
       - run: rustup update stable
-      - uses: mlugg/setup-zig@v2
-        if: matrix.zig
-        with:
-          version: 0.15.2
       - if: matrix.runner == 'ubuntu-latest' && !matrix.target
         run: cargo test --locked -p jarvis-setup
         working-directory: jarvis
@@ -85,45 +78,6 @@ jobs:
             rustup target add "${{ matrix.target }}"
             TGT="--target ${{ matrix.target }}"
             REL="target/${{ matrix.target }}/release"
-          fi
-          if [ -n "${{ matrix.zig }}" ]; then
-            U=$(echo "${{ matrix.target }}" | tr '[:lower:]' '[:upper:]' | tr '-' '_')
-            L=$(echo "${{ matrix.target }}" | tr '[:upper:]' '[:lower:]' | tr '-' '_')
-            REALZIG="$(command -v zig)"
-            export REALZIG
-            export WRAPLOG="$(pwd)/calls.log"
-            : > "$WRAPLOG"
-            mkdir -p zigwrap
-            # ring для apple-таргетов зовёт "-arch arm64", а zig 0.15 знает только "aarch64";
-            # плюс бывают вызовы "zig -E ..." без подкоманды — подставляем cc.
-            {
-              echo "#!/bin/sh"
-              echo "echo \"\$@\" >> \"\$WRAPLOG\" 2>/dev/null || true"
-              echo "case \"\$1\" in"
-              echo "cc|c++|ar|build|targets|version|env|fmt) ;;"
-              echo "*) set -- cc \"\$@\" ;;"
-              echo "esac"
-              echo "o=\"\""
-              echo "p=\"\""
-              echo "for a in \"\$@\"; do"
-              echo "  if [ \"\$p\" = \"-arch\" ] && [ \"\$a\" = \"arm64\" ]; then a=aarch64; fi"
-              echo "  case \"\$a\" in -target=*|--target=*) fix=1 ;; *) fix=0 ;; esac"
-              echo "  if [ \"\$fix\" = 1 ] || [ \"\$p\" = \"-target\" ]; then"
-              echo "    v=\$(printf '%s' \"\$a\" | sed -E -e 's/-apple-macosx\$/-macos/' -e 's/(^|=)arm64-/\1aarch64-/')"
-              echo "    o=\"\$o \$v\""
-              echo "  else"
-              echo "    o=\"\$o \$a\""
-              echo "  fi"
-              echo "  p=\"\$a\""
-              echo "done"
-              echo "exec \"\$REALZIG\" \$o"
-            } > zigwrap/zig
-            chmod +x zigwrap/zig
-            export PATH="$(pwd)/zigwrap:$PATH"
-            export CARGO_TARGET_${U}_LINKER="zig cc -target ${{ matrix.zig }}"
-            export CC_${L}="zig cc -target ${{ matrix.zig }}"
-            export CXX_${L}="zig c++ -target ${{ matrix.zig }}"
-            export AR_${L}="zig ar"
           fi
           set +e
           cargo build --locked --release -p jarvis-setup $TGT
