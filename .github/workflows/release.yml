@@ -97,26 +97,26 @@ jobs:
             # ring для apple-таргетов зовёт "-arch arm64", а zig 0.15 знает только "aarch64";
             # плюс бывают вызовы "zig -E ..." без подкоманды — подставляем cc.
             {
-              echo '#!/bin/sh'
-              echo 'echo "$@" >> "$WRAPLOG" 2>/dev/null || true'
-              echo 'case "$1" in'
-              echo 'cc|c++|ar|build|targets|version|env|fmt) ;;'
-              echo '*) set -- cc "$@" ;;'
-              echo 'esac'
-              echo 'o=""'
-              echo 'p=""'
-              echo 'for a in "$@"; do'
-              echo 'if [ "$p" = "-arch" ] && [ "$a" = "arm64" ]; then o="$o aarch64";'
-              echo 'elif [ "$p" = "-target" ]; then o="$o $(echo "$a" | sed "s/-apple-macosx$/-macos/; s/^arm64-/aarch64-/");'
-              echo 'else'
-              echo 'case "$a" in'
-              echo '--target=*|-target=*) o="$o $(echo "$a" | sed "s/-apple-macosx$/-macos/; s/^arm64-/aarch64-/")" ;;'
-              echo '*) o="$o $a" ;;'
-              echo 'esac'
-              echo 'fi'
-              echo 'p="$a"'
-              echo 'done'
-              echo 'exec "$REALZIG" $o'
+              echo "#!/bin/sh"
+              echo "echo \"\$@\" >> \"\$WRAPLOG\" 2>/dev/null || true"
+              echo "case \"\$1\" in"
+              echo "cc|c++|ar|build|targets|version|env|fmt) ;;"
+              echo "*) set -- cc \"\$@\" ;;"
+              echo "esac"
+              echo "o=\"\""
+              echo "p=\"\""
+              echo "for a in \"\$@\"; do"
+              echo "  if [ \"\$p\" = \"-arch\" ] && [ \"\$a\" = \"arm64\" ]; then a=aarch64; fi"
+              echo "  case \"\$a\" in -target=*|--target=*) fix=1 ;; *) fix=0 ;; esac"
+              echo "  if [ \"\$fix\" = 1 ] || [ \"\$p\" = \"-target\" ]; then"
+              echo "    v=\$(printf '%s' \"\$a\" | sed -E -e 's/-apple-macosx\$/-macos/' -e 's/(^|=)arm64-/\1aarch64-/')"
+              echo "    o=\"\$o \$v\""
+              echo "  else"
+              echo "    o=\"\$o \$a\""
+              echo "  fi"
+              echo "  p=\"\$a\""
+              echo "done"
+              echo "exec \"\$REALZIG\" \$o"
             } > zigwrap/zig
             chmod +x zigwrap/zig
             export PATH="$(pwd)/zigwrap:$PATH"
