@@ -716,6 +716,9 @@ pub struct Settings {
     pub active: String,
     #[serde(deserialize_with = "nd")]
     pub prompts: Vec<Prompt>,
+    /// Переопределения составных системного промта: ключ части → свой текст. Пустой map = всё встроенное.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub prompt_parts: BTreeMap<String, String>,
     #[serde(deserialize_with = "nd")]
     pub live_voices: Vec<CustomVoice>,
 
@@ -1083,6 +1086,14 @@ impl Settings {
                 p.mode = "live".into();
             }
         }
+    }
+
+    /// Свой текст составной части системного промта, если задан и не пуст.
+    pub fn prompt_part(&self, key: &str) -> Option<String> {
+        self.prompt_parts
+            .get(key)
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty())
     }
 
     pub fn prompt_text(&self, id: &str) -> String {

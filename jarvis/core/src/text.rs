@@ -202,10 +202,13 @@ impl Engine {
             }
             let (context, defs) = self.tools.prepare_except(skip_plugin.as_deref()).await;
             let instructions = format!(
-                "{}{}{}\n{context}",
+                "{}{}\n{context}",
                 self.instructions(&s, &p),
-                rules::TEXT_RULES,
-                rules::BACKEND_RULES
+                format!(
+                    "{}\n{}",
+                    rules::part(&s, "text", rules::TEXT_RULES, ""),
+                    rules::part(&s, "backend", rules::BACKEND_RULES, "")
+                )
             );
             crate::tools::ASKED.scope(text.to_string(), crate::llm::ask_with_pool(
                 &self.host,

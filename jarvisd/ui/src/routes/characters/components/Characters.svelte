@@ -21,6 +21,27 @@
   let text = $state("");
   let busy = $state(false);
   let errorMessage = $state("");
+  const partDefs = [
+    ["identity", "Айдентити", "Кто ассистент. Плейсхолдер {phrase} подставится словом активации."],
+    ["language", "Язык хозяина", "Перекрывает встроенное правило языка."],
+    ["city", "Город хозяина", "Перекрывает встроенное правило города."],
+    ["silence", "Тишина и инструменты", "end_conversation и фразы «секунду, гляну»."],
+    ["night", "Ночной режим", "Добавляется в промт ночью."],
+    ["speaker_content", "Подбор видео", "Правила самостоятельного подбора видео и музыки."],
+    ["speaker_wait", "Фразы ожидания", "Как говорить при вызове инструментов."],
+    ["gemini", "Правила Gemini", "Добавляются, если профиль использует Gemini."],
+    ["chatgpt", "Правила ChatGPT", "Добавляются, если профиль использует ChatGPT."],
+    ["chatgpt_live", "Делегирование ChatGPT", "Передача задач бэкенду в голосовом режиме."],
+    ["backend", "Правила бэкенда", "Промт бэкенд-модели."],
+    ["text", "Текстовый режим", "Для текстовых переписок в настройках."],
+    ["multiroom", "Несколько колонок", "Правила связанных колонок дома."],
+    ["battery", "Батарея", "Вопросы о заряде и питании."],
+  ];
+  let partDialog = $state();
+  let partEditing = $state();
+  let partText = $state("");
+  let partBusy = $state(false);
+  let partError = $state("");
   let dialog = $state();
   let nameInput = $state();
   let editorOpen = $state(false);
@@ -102,6 +123,34 @@
     void changeCharacter(() => api("PUT", "/api/prompt", character), "Характер сохранён");
   }
 
+  function openPart(key, name) {
+    if (partBusy) return;
+    partEditing = { key, name };
+    partText = (S.prompt_parts || {})[key] || "";
+    partError = "";
+    partDialog.showModal();
+  }
+
+  async function savePart(reset) {
+    if (partBusy || !partEditing) return;
+    partBusy = true;
+    partError = "";
+    const text = reset ? "" : partText.trim();
+    try {
+      await api("PUT", "/api/prompt-part", { key: partEditing.key, text });
+      await reload();
+      if (disposed) return;
+      partDialog.close();
+      toast(reset ? "Часть возвращена к встроенной" : "Часть промта сохранена");
+    } catch (error) {
+      if (disposed) return;
+      partError = error.message;
+      toast(error.message, true);
+    } finally {
+      partBusy = false;
+    }
+  }
+
   function deleteCharacter() {
     if (!editing || used || busy || !confirm(`Удалить характер «${editing.name}»?`)) return;
     const url = "/api/prompt?id=" + encodeURIComponent(editing.id);
@@ -110,6 +159,44 @@
 </script>
 
 <header class="ph"><h1>Характеры</h1><p class="sub">Стиль общения. Выбирается в профиле ассистента.</p></header>
+
+<section class="sec">
+  <div class="sec-h"><h2>Состав промта</h2><p class="sub">Составные части системного промта. Пусто — значение по умолчанию из ядра.</p></div>
+  <div class="sec-b">
+    {#each partDefs as [key, name, hint] (key)}
+      {@const own = (S.prompt_parts || {})[key]}
+      <div class="f">
+        <label for={"part-" + key}>{name}</label>
+        <button id={"part-" + key} class="btn" type="button" onclick={() => openPart(key, name)}>Изменить</button>
+        <small class={styles.preview}>{own ? "Своё переопределение" : hint}</small>
+      </div>
+    {/each}
+  </div>
+</section>
+
+<dialog class={styles.dialog} bind:this={partDialog} aria-labelledby="part-editor-title">
+  <form class={styles.editor} onsubmit={(e) => { e.preventDefault(); savePart(false); }}>
+    <div class="card-head">
+      <h2 id="part-editor-title">«{partEditing?.name}»</h2>
+      <button class="ib" type="button" onclick={() => partDialog.close()} disabled={partBusy} aria-label="Закрыть">{@html icon("x")}</button>
+    </div>
+    <div class="f">
+      <label class="lbl" for="part-text">Текст части</label>
+      <textarea class="big" id="part-text" bind:value={partText} disabled={partBusy}
+        placeholder={((S.prompt_part_defaults || {})[partEditing?.key]) || "Встроенное значение: оставь пустым, чтобы использовать его."}></textarea>
+      <p class="note">Пусто — встроенное значение ядра. Плейсхолдер {phrase} подставится словом активации.</p>
+    </div>
+    {#if partError}
+      <p class="err" role="alert">{partError}</p>
+    {/if}
+    <div class="row">
+      <button class="btn primary save" type="submit" disabled={partBusy}>Сохранить</button>
+      <button class="btn ghost" type="button" onclick={() => savePart(true)} disabled={partBusy}>Сбросить к встроенной</button>
+      <span class="spacer"></span>
+      <button class="btn ghost" type="button" onclick={() => partDialog.close()} disabled={partBusy}>Закрыть</button>
+    </div>
+  </form>
+</dialog>
 
 {#if prompts.length > 4 || query}
   <label class="service-search">{@html icon("search")}<input type="search" aria-label="Поиск по характерам" placeholder="Найти характер" bind:value={query}/></label>

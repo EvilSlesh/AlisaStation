@@ -213,6 +213,7 @@ pub fn router(app: App) -> Router {
         .route("/api/active", post(config::active))
         .route("/api/profiles/order", post(config::order))
         .route("/api/prompt", put(config::prompt).delete(config::delete_prompt))
+        .route("/api/prompt-part", put(config::prompt_part))
         .route("/api/home", get(home::get))
         .route("/api/home/zigbee/permit", post(home::permit))
         .route("/api/home/zigbee/debug", get(home::debug))

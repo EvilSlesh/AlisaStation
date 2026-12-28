@@ -609,6 +609,36 @@ pub async fn delete_prompt(
     }
 }
 
+/// Переопределение составной части системного промта. Пустой текст = вернуть встроенное.
+pub async fn prompt_part(
+    State(app): State<App>,
+    Json(v): Json<HashMap<String, String>>,
+) -> Response {
+    let key = v.get("key").cloned().unwrap_or_default().trim().to_string();
+    if key.is_empty()
+        || !key
+            .chars()
+            .all(|c| c.is_ascii_lowercase() || c == '_' || c.is_ascii_digit())
+    {
+        return bad("Неверный ключ части промта");
+    }
+    let text = v.get("text").cloned().unwrap_or_default().trim().to_string();
+    if text.len() > 20000 {
+        return bad("Текст части промта слишком длинный (до 20000 байт)");
+    }
+    match app.store.update(|s| -> Result<(), std::io::Error> {
+        if text.is_empty() {
+            s.prompt_parts.remove(&key);
+        } else {
+            s.prompt_parts.insert(key, text);
+        }
+        Ok(())
+    }) {
+        Ok(()) => ok(),
+        Err(e) => bad(e.to_string()),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

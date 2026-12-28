@@ -292,6 +292,18 @@ pub async fn state(State(app): State<App>) -> Json<Value> {
         .iter()
         .map(|sub| crate::vpn_sub::subscription_view(sub, active_link))
         .collect();
+    let mut part_defaults = serde_json::Map::new();
+    for (k, v) in [
+        ("speaker_content", crate::rules::SPEAKER_CONTENT_RULES),
+        ("speaker_wait", crate::rules::SPEAKER_WAIT_RULES),
+        ("silence", crate::rules::SILENCE_RULES),
+        ("night", crate::rules::NIGHT_RULES),
+        ("text", crate::rules::TEXT_RULES),
+        ("backend", crate::rules::BACKEND_RULES),
+        ("chatgpt_live", crate::rules::CHATGPT_LIVE_DELEGATION_RULES),
+    ] {
+        part_defaults.insert(k.to_string(), json!(v.trim()));
+    }
     let mut out = json!({
         "version": version(),
         "home_plugin": match app.plugins.provider("homeassistant") {
@@ -299,6 +311,7 @@ pub async fn state(State(app): State<App>) -> Json<Value> {
             Err(e) => json!({"available": false, "error": e}),
         },
         "profiles": s.profiles, "active": s.active, "last_profile": app.engine.last_profile(), "prompts": s.prompts, "live_voices": s.live_voices,
+        "prompt_parts": s.prompt_parts, "prompt_part_defaults": part_defaults,
         "keys": {"openai": mask(&s.openai_key), "gemini": mask(&s.gemini_key), "grok": mask(&s.grok_key),
                  "elevenlabs": mask(&s.elevenlabs_key), "yandex": mask(&s.yandex_token)},
         "eleven_keys": eleven, "gemini_keys": gemini, "gemini_pool": gemini_pool_summary, "vpn": vpn,

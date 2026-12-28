@@ -3206,21 +3206,27 @@ impl Engine {
         }
         let persona = text.clone();
         let n = lang_name(&s.language);
-        if !n.is_empty() {
-            text += &format!(
+        match s.prompt_part("language") {
+            Some(t) => text += &format!("\n\n{t}"),
+            None if !n.is_empty() => text += &format!(
                 "\n\nХозяин всегда говорит на {n} языке. Понимай его речь как {n}, даже если она звучит неразборчиво или похоже на другой язык, и отвечай только на {n}."
-            );
+            ),
+            None => {}
         }
-        if !s.city.is_empty() {
-            text += &format!("\n\nХозяин живёт в городе {} — погода, время и новости по умолчанию для него.", s.city);
+        match s.prompt_part("city") {
+            Some(t) => text += &format!("\n\n{t}"),
+            None if !s.city.is_empty() => {
+                text += &format!("\n\nХозяин живёт в городе {} — погода, время и новости по умолчанию для него.", s.city);
+            }
+            None => {}
         }
-        text += "\n\nЕсли пользователь явно просит замолчать, остановиться, уйти или завершить разговор (в любой разговорной или краткой форме), сразу вызови инструмент end_conversation и ничего не отвечай вслух. По собственной инициативе завершать разговор запрещено: без явной просьбы пользователя end_conversation не вызывай (сервер всё равно отклонит такой вызов). Останавливай музыку только по явной просьбе про музыку.\n\nЕсли нужные показатели (датчики Home Assistant, температуры, сеть, сервер, ПК, состояния устройств) уже даны в контексте — отвечай сразу числами и фактами без пауз и без фраз «секунду, гляну». Быстрые локальные инструменты (умный дом, ПК, таймеры) вызывай молча. Только для долгого инструмента (поиск в интернете, музыка, сложная задача) можно ОДИН раз за ответ коротко сказать вслух живую фразу — «Сейчас поищу», «Секунду, врубаю твои любимые треки» — и сразу вызвать инструмент в этом же ходе. Никогда не заканчивай ход одним обещанием «секунду, гляну/проверю» без реального вызова инструмента. \
-Если вызываешь несколько инструментов подряд или повторяешь вызов — больше никаких таких фраз: молча дождись результата и скажи итог, не повторяя уже сказанное в первой фразе (для запуска или переключения музыки достаточно 1–2 слов: «Включил», «Готово», «Всё, сделал»). \
-На простые вопросы и быстрые команды (включить свет, громкость) отвечай сразу, без таких фраз.";
+        text += &rules::part(s, "silence", rules::SILENCE_RULES, phrase);
         if s.is_night() {
-            text += "\n\nСейчас ночь, в доме могут спать: отвечай коротко и спокойно, без длинных списков.";
+            text += &rules::part(s, "night", rules::NIGHT_RULES, phrase);
         }
-        if p.engine == "gemini" {
+        if let Some(t) = s.prompt_part("gemini") {
+            text += &format!("\n\n{t}");
+        } else if p.engine == "gemini" {
             text += "\n\nЕсли человек только позвал тебя или пока думает и тянет «эээ», «ааа», дождись продолжения. Отвечай, когда он закончил мысль.";
             if p.web_search {
                 text += " Используй Google Search, если просят поискать или нужны актуальные сведения. Если поиск ничего не нашёл, скажи об этом.";
@@ -3242,7 +3248,9 @@ impl Engine {
                 }
             }
         }
-        if p.engine == "chatgpt" && self.tools.memory.is_some() {
+        if let Some(t) = s.prompt_part("chatgpt") {
+            text += &format!("\n\n{t}");
+        } else if p.engine == "chatgpt" && self.tools.memory.is_some() {
             // напоминание после истории: в длинном чате модель иначе сползает в обычный стиль ChatGPT
             let persona = persona.trim();
             let persona = if persona.chars().count() > 2500 { format!("{}…", persona.chars().take(2500).collect::<String>()) } else { persona.to_owned() };
@@ -3257,7 +3265,9 @@ impl Engine {
 поиск, погода, таймеры, будильники, напоминания) — передаёшь бэкенду, он делает: {sched_hint}. Твой характер:\n{persona}"
             );
         }
-        text + rules::SPEAKER_CONTENT_RULES + rules::SPEAKER_WAIT_RULES + &rules::identity(phrase)
+        text + &rules::part(s, "speaker_content", rules::SPEAKER_CONTENT_RULES, phrase)
+            + &rules::part(s, "speaker_wait", rules::SPEAKER_WAIT_RULES, phrase)
+            + &rules::part(s, "identity", &rules::identity(phrase), phrase)
     }
 
     fn voice_instructions(&self, s: &Settings, p: &Profile) -> String {
@@ -3266,21 +3276,29 @@ impl Engine {
 
     fn voice_instructions_with_wake(&self, s: &Settings, p: &Profile, phrase: &str) -> String {
         let mut out = self.instructions_with_wake(s, p, phrase);
-        if crate::multiroom::house::linked(){
+        if let Some(t) = s.prompt_part("multiroom") {
+            out.push_str(&format!("\n{t}"));
+        } else if crate::multiroom::house::linked() {
             out.push_str("\nКоманды «передай Маше», «позвони Паше», таймеры и напоминания для другой колонки выполняет локально Джарвис. Не делегируй их и не сообщай об успехе сам. Telegram используй для отправки только по прямой просьбе именно про Telegram.");
         }
         if p.engine == "chatgpt" && !p.is_classic() {
-            if crate::hardware::has_battery() {
+            if let Some(t) = s.prompt_part("battery") {
+                out.push_str(&format!("\n{t}"));
+            } else if crate::hardware::has_battery() {
                 out.push_str("\nВопросы о твоём заряде, батарее, аккумуляторе колонки или подключении питания делегируй бэкенду. Он умеет читать заряд. Дождись ответа, не угадывай проценты.");
             }
-            out += rules::CHATGPT_LIVE_DELEGATION_RULES;
+            out += &rules::part(s, "chatgpt_live", rules::CHATGPT_LIVE_DELEGATION_RULES, phrase);
         }
         out
     }
 
     /// Кто думает и управляет домом, когда голосовая модель передаёт задачу: модель подписки ChatGPT.
-    fn brain(&self, p: &Profile) -> chatgpt::Brain {
+    fn brain(&self, s: &Settings, p: &Profile) -> chatgpt::Brain {
         let (host, tools, p) = (self.host.clone(), self.tools.clone(), p.clone());
+        let backend = s
+            .prompt_part("backend")
+            .map(|t| format!("\n\n{t}"))
+            .unwrap_or_else(|| rules::BACKEND_RULES.to_string());
         Arc::new(move |task: String| {
             let (host, tools, p) = (host.clone(), tools.clone(), p.clone());
             Box::pin(async move {
@@ -3290,7 +3308,7 @@ impl Engine {
                     host.provider("chatgpt")?.request("auth.token", serde_json::Value::Null, Duration::from_secs(20)).await
                 });
                 log::info!("бэкенд: контекст и инструменты за {:.2} с", t0.elapsed().as_secs_f64());
-                let instr = format!("{}{ctx}", rules::BACKEND_RULES);
+                let instr = format!("{}{ctx}", backend);
                 chatgpt::ask_codex_with_history_detail(&host, auth?, &p, &instr, &[], &task, Some(&tools), defs).await
             })
         })
@@ -3390,7 +3408,7 @@ impl Engine {
                 voice: p.voice.clone(),
                 thread: if dot { serde_json::Value::Null } else { self.chat_thread(s.memory.separate.then_some(p.id.as_str())).into() },
                 instructions: if dot { String::new() } else { self.voice_instructions_with_wake(s, p, phrase) },
-                brain: (!dot).then(|| self.brain(p)),
+                brain: (!dot).then(|| self.brain(s, p)),
                 journal: self.journal.clone(),
                 memory: self.tools.memory.as_ref().map(|m| m.scoped(s.memory.separate.then_some(p.id.as_str()))),
                 proxy: Some(self.proxy.clone()),
