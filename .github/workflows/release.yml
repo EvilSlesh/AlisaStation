@@ -92,22 +92,9 @@ jobs:
             REALZIG="$(command -v zig)"
             export REALZIG
             mkdir -p zigwrap
-            cat > zigwrap/zig <<'EOS'
-#!/bin/sh
-# ring для apple-таргетов зовёт "-arch arm64", а zig 0.15 знает только "aarch64";
-# плюс бывают вызовы "zig -E ..." без подкоманды — подставляем cc.
-case "$1" in
-  cc|c++|ar|build|targets|version|env|fmt) ;;
-  *) set -- cc "$@" ;;
-esac
-o=""
-p=""
-for a in "$@"; do
-  if [ "$p" = "-arch" ] && [ "$a" = "arm64" ]; then o="$o aarch64"; else o="$o $a"; fi
-  p="$a"
-done
-exec "$REALZIG" $o
-EOS
+            # ring для apple-таргетов зовёт "-arch arm64", а zig 0.15 знает только "aarch64";
+            # плюс бывают вызовы "zig -E ..." без подкоманды — подставляем cc.
+            printf '%s\n' '#!/bin/sh' 'case "$1" in' 'cc|c++|ar|build|targets|version|env|fmt) ;;' '*) set -- cc "$@" ;;' 'esac' 'o=""' 'p=""' 'for a in "$@"; do' 'if [ "$p" = "-arch" ] && [ "$a" = "arm64" ]; then o="$o aarch64"; else o="$o $a"; fi' 'p="$a"' 'done' 'exec "$REALZIG" $o' > zigwrap/zig
             chmod +x zigwrap/zig
             export PATH="$(pwd)/zigwrap:$PATH"
             export CARGO_TARGET_${U}_LINKER="zig cc -target ${{ matrix.zig }}"
