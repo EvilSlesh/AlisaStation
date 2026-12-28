@@ -73,11 +73,11 @@ jobs:
           export JARVIS_VERSION="${GITHUB_REF_NAME#v}" JARVIS_REPO="$GITHUB_REPOSITORY"
           cd jarvis
           TGT=""
-          REL="release"
+          REL="target/release"
           if [ -n "${{ matrix.target }}" ]; then
             rustup target add "${{ matrix.target }}"
             TGT="--target ${{ matrix.target }}"
-            REL="${{ matrix.target }}/release"
+            REL="target/${{ matrix.target }}/release"
           fi
           cargo build --locked --release -p jarvis-setup $TGT
           mkdir -p ../build/setup
