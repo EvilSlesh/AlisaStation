@@ -96,7 +96,28 @@ jobs:
             mkdir -p zigwrap
             # ring для apple-таргетов зовёт "-arch arm64", а zig 0.15 знает только "aarch64";
             # плюс бывают вызовы "zig -E ..." без подкоманды — подставляем cc.
-            printf '%s\n' '#!/bin/sh' 'echo "$@" >> "$WRAPLOG" 2>/dev/null || true' 'case "$1" in' 'cc|c++|ar|build|targets|version|env|fmt) ;;' '*) set -- cc "$@" ;;' 'esac' 'o=""' 'p=""' 'for a in "$@"; do' 'if [ "$p" = "-arch" ] && [ "$a" = "arm64" ]; then o="$o aarch64"; elif [ "$p" = "-target" ]; then o="$o $(echo "$a" | sed "s/-apple-macosx$/-macos/; s/^arm64-/aarch64-/")"; else o="$o $a"; fi' 'p="$a"' 'done' 'exec "$REALZIG" $o' > zigwrap/zig
+            {
+              echo '#!/bin/sh'
+              echo 'echo "$@" >> "$WRAPLOG" 2>/dev/null || true'
+              echo 'case "$1" in'
+              echo 'cc|c++|ar|build|targets|version|env|fmt) ;;'
+              echo '*) set -- cc "$@" ;;'
+              echo 'esac'
+              echo 'o=""'
+              echo 'p=""'
+              echo 'for a in "$@"; do'
+              echo 'if [ "$p" = "-arch" ] && [ "$a" = "arm64" ]; then o="$o aarch64";'
+              echo 'elif [ "$p" = "-target" ]; then o="$o $(echo "$a" | sed "s/-apple-macosx$/-macos/; s/^arm64-/aarch64-/");'
+              echo 'else'
+              echo 'case "$a" in'
+              echo '--target=*|-target=*) o="$o $(echo "$a" | sed "s/-apple-macosx$/-macos/; s/^arm64-/aarch64-/")" ;;'
+              echo '*) o="$o $a" ;;'
+              echo 'esac'
+              echo 'fi'
+              echo 'p="$a"'
+              echo 'done'
+              echo 'exec "$REALZIG" $o'
+            } > zigwrap/zig
             chmod +x zigwrap/zig
             export PATH="$(pwd)/zigwrap:$PATH"
             export CARGO_TARGET_${U}_LINKER="zig cc -target ${{ matrix.zig }}"
