@@ -930,6 +930,7 @@ impl Default for Settings {
                 Prompt { id: "jarvis".into(), name: "Джарвис".into(), text: DEFAULT_PROMPT.into() },
                 Prompt { id: "bro".into(), name: "Братишка".into(), text: BRO_PROMPT.into() },
             ],
+            prompt_parts: BTreeMap::new(),
             live_voices: vec![],
             wake_enabled: true,
             wake_interrupt: true,

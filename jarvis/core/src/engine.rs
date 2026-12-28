@@ -3301,6 +3301,7 @@ impl Engine {
             .unwrap_or_else(|| rules::BACKEND_RULES.to_string());
         Arc::new(move |task: String| {
             let (host, tools, p) = (host.clone(), tools.clone(), p.clone());
+            let backend = backend.clone();
             Box::pin(async move {
                 // вход и подготовка дома параллельно; инструменты зависят от загруженного каталога
                 let t0 = Instant::now();
