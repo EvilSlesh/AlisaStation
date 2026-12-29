@@ -18,4 +18,4 @@ bc90450be0ec74b976529475d361dfbb88813e3868dccbeeee438da3e5b343f5  vpn/0.4.1/jarv
 2f67c8bdbf337223aa1b1b7d978ff62734e038d83795332c72334da6a54266d7  training/1.4.3/jarvis-plugin-arm64.zip
 639ca6008955f249f316f48c6d6b08f59adb34a7938db4244732670fcd1ee11c  training/1.4.3/jarvis-plugin-armv7.zip
 a1945050e825fe47b17e0bc67c6bac7582c4f1d7ad6b406b2dd471690b424c80  telegram/1.1.0/jarvis-plugin.zip
-3681214b6c0415cf39dc4acdd1b555471ca6dfc653e44af43d7470f7381c2b5c  soundcloud/0.0.37/jarvis-plugin-arm64.zip
+699e002a6342a3e1ed8cc35c649b41b664c54eb80c8431a72334b9fddf2b0592  soundcloud/0.0.38/jarvis-plugin-arm64.zip
